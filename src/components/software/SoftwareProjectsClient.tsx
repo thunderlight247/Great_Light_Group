@@ -24,6 +24,7 @@ import InteractiveBackground from '@/components/InteractiveBackground';
 import SoftwareNavbar from '@/components/software/SoftwareNavbar';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
 import LivePreviewModal from '@/components/LivePreviewModal';
+import ClientSitesGallery from '@/components/software/ClientSitesGallery';
 import { SOFTWARE_PROJECTS, SoftwareProject, ProjectGroup } from '@/data/portfolioData';
 
 export default function SoftwareProjectsClient() {
@@ -446,6 +447,9 @@ export default function SoftwareProjectsClient() {
               </button>
             </div>
           )}
+
+          {/* Live client websites with real screenshots */}
+          <ClientSitesGallery variant="embedded" />
 
           {/* Commission Callout Banner */}
           <div className="mt-20 rounded-3xl p-8 sm:p-12 border border-glg-gold/30 bg-gradient-to-br from-[#070b09] to-[#0f1712] relative overflow-hidden shadow-2xl">

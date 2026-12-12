@@ -17,6 +17,7 @@ import LivePreviewModal from '@/components/LivePreviewModal';
 import { SoftwareProject } from '@/data/portfolioData';
 import type { ClientReview } from '@/data/reviewsData';
 import ClientQuotes from '@/components/software/ClientQuotes';
+import ClientSitesGallery from '@/components/software/ClientSitesGallery';
 
 export default function SoftwarePageClient({ reviews = [] }: { reviews?: ClientReview[] }) {
   const [previewProject, setPreviewProject] = useState<SoftwareProject | null>(null);
@@ -45,6 +46,9 @@ export default function SoftwarePageClient({ reviews = [] }: { reviews?: ClientR
 
           {/* Software Section with Parallax Cards */}
           <SoftwareSection onOpenLivePreview={(proj) => setPreviewProject(proj)} />
+
+          {/* Live client websites with real screenshots */}
+          <ClientSitesGallery />
 
           {/* Technical Skills & Language Stack */}
           <TechSkillsSection />
