@@ -1,27 +1,64 @@
 'use client';
 
-import { useState } from 'react';
-import { Send, MessageSquare, CheckCircle, Mail, Phone, ArrowUpRight, Code2, Terminal } from 'lucide-react';
-import { BRAND_DATA, SOFTWARE_SERVICES } from '@/data/portfolioData';
+import { useEffect, useState } from 'react';
+import { Send, CheckCircle, Mail, Phone, Code2 } from 'lucide-react';
+import { BRAND_DATA } from '@/data/portfolioData';
+import { ENQUIRY_OPTIONS, DEFAULT_ENQUIRY_OPTION, SELECT_OFFER_EVENT } from '@/data/offers';
 
 export default function SoftwareEnquiry() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [service, setService] = useState('Application Development');
-  const [stackPreference, setStackPreference] = useState('Next.js / TypeScript / Go');
+  const [offerId, setOfferId] = useState(DEFAULT_ENQUIRY_OPTION);
+  const [business, setBusiness] = useState('');
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name || !email) return;
-    setSubmitted(true);
+  // Preselect an offer when a visitor presses an offer button, or arrives with ?offer=<id>.
+  useEffect(() => {
+    const isKnown = (id: string | null) => !!id && ENQUIRY_OPTIONS.some((o) => o.id === id);
+    const fromUrl = new URLSearchParams(window.location.search).get('offer');
+    if (isKnown(fromUrl)) setOfferId(fromUrl as string);
+
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (isKnown(id)) {
+        setOfferId(id);
+        setSubmitted(false);
+      }
+    };
+    window.addEventListener(SELECT_OFFER_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_OFFER_EVENT, onSelect);
+  }, []);
+
+  const offerLabel = ENQUIRY_OPTIONS.find((o) => o.id === offerId)?.label ?? '';
+
+  // Only lines the visitor actually filled in go into the message (no "[Your Name]" placeholders).
+  const buildMessage = () => {
+    const lines = ['Hello Great Light Group,', ''];
+    if (name.trim()) lines.push(`My name is ${name.trim()}.`);
+    if (business.trim()) lines.push(`My business: ${business.trim()}.`);
+    lines.push(`I'm interested in: ${offerLabel}.`);
+    if (details.trim()) lines.push('', details.trim());
+    const contact = [email.trim() && `Email: ${email.trim()}`, phone.trim() && `Phone: ${phone.trim()}`].filter(
+      Boolean
+    ) as string[];
+    if (contact.length) lines.push('', ...contact);
+    return lines.join('\n');
   };
 
-  const generateWhatsAppUrl = () => {
-    const message = `Hello Great Light Group (Software Division),\n\nMy name is ${name || '[Your Name]'}.\nI am inquiring regarding: *${service}*.\nPreferred Stack: ${stackPreference}.\n\nProject Scope:\n${details || 'I would like to discuss software requirements and scoping.'}\n\nEmail: ${email || '[Your Email]'}\nPhone: ${phone || '[Your Phone]'}`;
-    return `https://wa.me/233594273358?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = () =>
+    `https://wa.me/${BRAND_DATA.softwareWhatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(buildMessage())}`;
+
+  const emailUrl = () =>
+    `mailto:${BRAND_DATA.email}?subject=${encodeURIComponent(`Website enquiry: ${offerLabel}`)}&body=${encodeURIComponent(buildMessage())}`;
+
+  // The site has no server to receive the form, so sending opens WhatsApp with the message ready.
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    window.open(whatsappUrl(), '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
   };
 
   return (
@@ -30,16 +67,16 @@ export default function SoftwareEnquiry() {
         <div className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-3 flex items-center justify-center gap-2">
             <Code2 className="w-4 h-4" />
-            <span>Direct Engineering Consultation</span>
+            <span>Start a Project</span>
           </div>
           <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight mb-4">
-            Initiate a Software Project with <br />
+            Tell us about your business, <br />
             <span className="font-normal italic text-glg-gold">
-              Great Light Group.
+              we&apos;ll do the rest.
             </span>
           </h2>
           <p className="text-sm text-glg-text-secondary leading-relaxed">
-            From high-concurrency database ledgers to custom enterprise web and mobile applications. Our principal engineer responds within 24 hours with architectural scoping.
+            Pick an offer, add a few details and send it to us on WhatsApp. You get a reply and a written quote in cedis within 24 hours.
           </p>
         </div>
 
@@ -52,17 +89,25 @@ export default function SoftwareEnquiry() {
                   <CheckCircle className="w-9 h-9" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-white">
-                  Engineering Scope Received
+                  Your message is ready in WhatsApp
                 </h3>
                 <p className="text-xs text-glg-text-secondary max-w-sm mx-auto leading-relaxed">
-                  Thank you for submitting your brief. Our principal engineer will review your requirements and provide an initial technical proposal within 24 hours.
+                  Press send in WhatsApp and we&apos;ll reply within 24 hours. If WhatsApp didn&apos;t open,{' '}
+                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-glg-emerald underline">
+                    open it here
+                  </a>{' '}
+                  or{' '}
+                  <a href={emailUrl()} className="text-glg-emerald underline">
+                    send it by email
+                  </a>
+                  .
                 </p>
                 <div className="pt-4">
                   <button
                     onClick={() => setSubmitted(false)}
                     className="text-xs font-mono font-bold text-glg-gold underline hover:text-glg-gold-bright"
                   >
-                    Submit another inquiry
+                    Send another enquiry
                   </button>
                 </div>
               </div>
@@ -71,16 +116,16 @@ export default function SoftwareEnquiry() {
                 {/* Service Dropdown */}
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-glg-emerald mb-2 font-semibold">
-                    Select Software Service *
+                    What are you interested in? *
                   </label>
                   <select
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
+                    value={offerId}
+                    onChange={(e) => setOfferId(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                   >
-                    {SOFTWARE_SERVICES.map((s) => (
-                      <option key={s.number} value={s.title} className="bg-black text-white">
-                        {s.title}
+                    {ENQUIRY_OPTIONS.map((o) => (
+                      <option key={o.id} value={o.id} className="bg-black text-white">
+                        {o.label}
                       </option>
                     ))}
                   </select>
@@ -90,7 +135,7 @@ export default function SoftwareEnquiry() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-glg-text-muted mb-1 font-semibold">
-                      Your Name / Company *
+                      Your Name *
                     </label>
                     <input
                       type="text"
@@ -104,11 +149,10 @@ export default function SoftwareEnquiry() {
 
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-glg-text-muted mb-1 font-semibold">
-                      Email Address *
+                      Email Address
                     </label>
                     <input
                       type="email"
-                      required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. samuel@company.com"
@@ -134,13 +178,13 @@ export default function SoftwareEnquiry() {
 
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-glg-text-muted mb-1 font-semibold">
-                      Target Stack (Optional)
+                      Your Business (Optional)
                     </label>
                     <input
                       type="text"
-                      value={stackPreference}
-                      onChange={(e) => setStackPreference(e.target.value)}
-                      placeholder="e.g. Next.js, Go, Flutter, PostgreSQL"
+                      value={business}
+                      onChange={(e) => setBusiness(e.target.value)}
+                      placeholder="e.g. Guesthouse in Tamale"
                       className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                     />
                   </div>
@@ -149,13 +193,13 @@ export default function SoftwareEnquiry() {
                 {/* Project Brief */}
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-glg-text-muted mb-1 font-semibold">
-                    Technical Scope &amp; Functional Requirements
+                    What do you need?
                   </label>
                   <textarea
                     rows={4}
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Describe your system architecture, business requirements, expected user volume, or deadline..."
+                    placeholder="Tell us what your business does, what you want the website or app to do, and any date you need it by."
                     className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald resize-none"
                   />
                 </div>
@@ -166,18 +210,16 @@ export default function SoftwareEnquiry() {
                     type="submit"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
                   >
-                    <span>Submit Technical Brief</span>
+                    <span>Send on WhatsApp</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
 
                   <a
-                    href={generateWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={emailUrl()}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-600 text-white hover:bg-emerald-500 transition-all shadow-md"
                   >
-                    <MessageSquare className="w-4 h-4" />
-                    <span>WhatsApp Engineer (0594273358)</span>
+                    <Mail className="w-4 h-4" />
+                    <span>Send by Email Instead</span>
                   </a>
                 </div>
               </form>
@@ -188,7 +230,7 @@ export default function SoftwareEnquiry() {
           <div className="md:col-span-4 space-y-6">
             <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-glg-emerald/30 space-y-4">
               <div className="text-xs uppercase font-mono tracking-wider text-glg-emerald font-bold">
-                Direct Engineering Line
+                Talk to Us Directly
               </div>
               <div className="space-y-3">
                 <a
@@ -200,7 +242,7 @@ export default function SoftwareEnquiry() {
                   <Phone className="w-4 h-4 text-glg-emerald shrink-0 mt-0.5" />
                   <div>
                     <div className="font-bold text-white font-mono">+233 59 427 3358</div>
-                    <div className="text-[10px] text-glg-text-muted">Engineering WhatsApp &amp; Calls</div>
+                    <div className="text-[10px] text-glg-text-muted">WhatsApp &amp; Calls</div>
                   </div>
                 </a>
 
@@ -211,7 +253,7 @@ export default function SoftwareEnquiry() {
                   <Mail className="w-4 h-4 text-glg-gold shrink-0 mt-0.5" />
                   <div>
                     <div className="font-bold text-white font-mono break-all">{BRAND_DATA.email}</div>
-                    <div className="text-[10px] text-glg-text-muted">Technical Enquiries</div>
+                    <div className="text-[10px] text-glg-text-muted">Email Enquiries</div>
                   </div>
                 </a>
               </div>
@@ -219,10 +261,10 @@ export default function SoftwareEnquiry() {
 
             <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 space-y-3">
               <div className="text-xs uppercase font-mono tracking-wider text-white font-bold">
-                Engineering Guarantees
+                What Every Project Includes
               </div>
               <p className="text-xs text-glg-text-muted leading-relaxed">
-                All production systems include automated database migrations, Docker container orchestration, reproducible builds, and 100% type safety.
+                A written quote before any payment, a private preview link to try on your phone, two rounds of changes, and 30 days of free fixes after launch.
               </p>
             </div>
           </div>

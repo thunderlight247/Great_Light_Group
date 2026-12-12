@@ -5,6 +5,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import InteractiveBackground from '@/components/InteractiveBackground';
 import SoftwareNavbar from '@/components/software/SoftwareNavbar';
 import SoftwareServicesOnly from '@/components/software/SoftwareServicesOnly';
+import OffersSection from '@/components/software/OffersSection';
 import SoftwareEnquiry from '@/components/software/SoftwareEnquiry';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
 import { ArrowLeft, Terminal } from 'lucide-react';
@@ -30,19 +31,26 @@ export default function SoftwareServicesClient() {
 
               <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-2 flex items-center gap-2">
                 <Terminal className="w-4 h-4" />
-                <span>Capabilities Index &amp; Technical Scoping</span>
+                <span>Offers, Prices &amp; How We Work</span>
               </div>
               <h1 className="clamp-h1 font-serif font-black text-white tracking-tight leading-[0.95] mb-4">
-                Software Services &amp; <br />
-                <span className="text-glg-gold italic font-normal">Architectural Delivery.</span>
+                Websites &amp; Apps, <br />
+                <span className="text-glg-gold italic font-normal">Priced Up Front.</span>
               </h1>
               <p className="max-w-2xl text-sm text-glg-text-secondary leading-relaxed">
-                Comprehensive technical register of our 12 engineering offerings. Every engagement is bounded by deterministic specifications, automated testing, and transparent milestone delivery.
+                Four offers for businesses in Ghana, from a GH₵ 500 starter website to custom apps and payment systems. Each one comes with a launch date, a written quote and a care plan to keep it running.
               </p>
             </div>
 
-            {/* 12 Services Detailed Grid */}
-            <SoftwareServicesOnly />
+          </div>
+
+          {/* Offers, care plans, how it works and FAQ */}
+          <OffersSection variant="full" />
+
+          {/* Engineering areas behind the offers */}
+          <SoftwareServicesOnly />
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Direct Consultation */}
             <div className="mt-20">

@@ -198,7 +198,7 @@ export default function PinnedShowcase() {
               </div>
 
               <h3 className="font-serif font-bold text-2xl text-white">
-                Deterministic Code. Zero Architectural Guesswork.
+                Careful Code That Keeps Bookings and Money Right.
               </h3>
 
               {/* Terminal Code Preview */}
@@ -218,16 +218,16 @@ export default function PinnedShowcase() {
 
               <div className="grid grid-cols-3 gap-3 pt-2 text-center">
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                  <div className="font-mono font-bold text-base text-glg-emerald">99.9%</div>
-                  <div className="text-[10px] uppercase font-mono text-glg-text-muted">Uptime Target</div>
+                  <div className="font-mono font-bold text-base text-glg-emerald">16</div>
+                  <div className="text-[10px] uppercase font-mono text-glg-text-muted">Projects Built</div>
                 </div>
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                  <div className="font-mono font-bold text-base text-glg-gold">&lt; 180ms</div>
-                  <div className="text-[10px] uppercase font-mono text-glg-text-muted">Global TTFB</div>
+                  <div className="font-mono font-bold text-base text-glg-gold">Strict</div>
+                  <div className="text-[10px] uppercase font-mono text-glg-text-muted">TypeScript</div>
                 </div>
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                  <div className="font-mono font-bold text-base text-white">100%</div>
-                  <div className="text-[10px] uppercase font-mono text-glg-text-muted">Type-Safe</div>
+                  <div className="font-mono font-bold text-base text-white">ACID</div>
+                  <div className="text-[10px] uppercase font-mono text-glg-text-muted">Transactions</div>
                 </div>
               </div>
             </div>

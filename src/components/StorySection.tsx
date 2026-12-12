@@ -64,7 +64,7 @@ export default function StorySection() {
 
             <div className="space-y-4 text-sm text-glg-text-secondary leading-relaxed">
               <p>
-                Great Light Group was established on the conviction that high-value enterprises require both <strong className="font-semibold text-white">bulletproof software infrastructure</strong> and <strong className="font-semibold text-white">commanding visual narratives</strong> to command marketplace authority.
+                Great Light Group was established on the conviction that high-value enterprises require both <strong className="font-semibold text-white">software that works every day</strong> and <strong className="font-semibold text-white">visuals that tell their story well</strong> to win and keep customers.
               </p>
               <p>
                 Rather than treating technology and media as disparate pursuits, we approach both through the lens of relentless craftsmanship:
@@ -76,10 +76,10 @@ export default function StorySection() {
               <div className="p-5 rounded-xl glass-panel">
                 <div className="flex items-center gap-2 font-serif font-bold text-base text-white mb-2">
                   <ShieldCheck className="w-5 h-5 text-glg-emerald" />
-                  <span>Engineered Rigor</span>
+                  <span>Careful Engineering</span>
                 </div>
                 <p className="text-xs text-glg-text-muted leading-relaxed">
-                  Clean state management, strict transactional safety, sub-second TTFB, and interfaces that load instantly across all devices.
+                  Careful handling of bookings and payments, and pages built to load fast on phones and slow mobile data.
                 </p>
               </div>
 

@@ -115,7 +115,7 @@ export default function TechSkillsSection() {
               </div>
 
               <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-glg-gold">
-                <span>Verified in Production</span>
+                <span>In Our Toolkit</span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-glg-emerald" />
               </div>
             </div>

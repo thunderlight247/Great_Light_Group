@@ -9,14 +9,16 @@ import TickerBanner from '@/components/TickerBanner';
 import PinnedShowcase from '@/components/PinnedShowcase';
 import SoftwareSection from '@/components/SoftwareSection';
 import TechSkillsSection from '@/components/TechSkillsSection';
-import SoftwareServicesOnly from '@/components/software/SoftwareServicesOnly';
+import OffersSection from '@/components/software/OffersSection';
 import StorySection from '@/components/StorySection';
 import SoftwareEnquiry from '@/components/software/SoftwareEnquiry';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
 import LivePreviewModal from '@/components/LivePreviewModal';
 import { SoftwareProject } from '@/data/portfolioData';
+import type { ClientReview } from '@/data/reviewsData';
+import ClientQuotes from '@/components/software/ClientQuotes';
 
-export default function SoftwarePageClient() {
+export default function SoftwarePageClient({ reviews = [] }: { reviews?: ClientReview[] }) {
   const [previewProject, setPreviewProject] = useState<SoftwareProject | null>(null);
 
   return (
@@ -47,8 +49,11 @@ export default function SoftwarePageClient() {
           {/* Technical Skills & Language Stack */}
           <TechSkillsSection />
 
-          {/* 12 Software Services Matrix */}
-          <SoftwareServicesOnly />
+          {/* Offers & prices (short version; full details on /software/services) */}
+          <OffersSection variant="summary" />
+
+          {/* Real client reviews (hidden when there are none) */}
+          <ClientQuotes reviews={reviews} />
 
           {/* Dual Discipline Story */}
           <StorySection />

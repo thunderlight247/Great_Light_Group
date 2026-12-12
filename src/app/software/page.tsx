@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import SoftwarePageClient from '@/components/software/SoftwarePageClient';
+import { getReviewsAtBuild } from '@/lib/reviews';
 
 export const metadata: Metadata = {
   title: 'Software & Technology Division',
   description:
-    'Full-stack engineering, reactive systems in Go and Next.js, cross-platform mobile apps in Flutter, and enterprise database architecture delivered with zero downtime.',
+    'Websites, booking systems and apps for businesses in Ghana. Starter websites from GH₵ 500, WhatsApp booking websites, Mobile Money deposits and custom apps built with Next.js, Go and Flutter.',
   alternates: {
     canonical: '/software',
   },
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SoftwarePage() {
-  return <SoftwarePageClient />;
+export default async function SoftwarePage() {
+  const reviews = await getReviewsAtBuild('software');
+  return <SoftwarePageClient reviews={reviews} />;
 }

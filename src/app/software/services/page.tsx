@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import SoftwareServicesClient from '@/components/software/SoftwareServicesClient';
 
 export const metadata: Metadata = {
-  title: 'Software Services & Architecture Matrix',
+  title: 'Website & App Offers and Prices',
   description:
-    'Comprehensive technical register of our 12 engineering offerings in Next.js, Go backend, Flutter, distributed databases, DevOps, and ERP systems.',
+    'Websites for Ghanaian businesses from GH₵ 500: starter websites, WhatsApp booking websites, Mobile Money deposits and custom apps, with care plans from GH₵ 200 a month.',
   alternates: {
     canonical: '/software/services',
   },
   openGraph: {
-    title: 'Software Services & Architecture Matrix | Great Light Group',
+    title: 'Website & App Offers and Prices | Great Light Group',
     description:
-      'Explore 12 specialized software engineering offerings bounded by deterministic specifications and zero downtime.',
+      'Starter websites from GH₵ 500, booking websites, Mobile Money deposits and custom apps, each with a launch date and a written quote.',
     url: 'https://greatlightgroup.com/software/services',
     type: 'website',
   },

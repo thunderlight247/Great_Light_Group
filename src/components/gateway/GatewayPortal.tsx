@@ -133,14 +133,14 @@ export default function GatewayPortal() {
             ref={titleRef}
             className="font-serif font-black text-4xl sm:text-6xl md:text-7xl text-[#1c1917] tracking-tight leading-[1.04] mb-5"
           >
-            <span className="intro-line block">Two Creative Worlds.</span>
+            <span className="intro-line block">Two Creative Worlds.</span>{' '}
             <span className="intro-line block text-[#a87932] italic font-normal">
               One Considered Standard.
             </span>
           </h1>
 
           <p className="text-sm sm:text-base text-[#57534e] leading-relaxed max-w-2xl mx-auto font-sans">
-            Welcome to Great Light Group. We build high-throughput software systems with mathematical rigor and produce cinematic visual media with deep human truth. Choose a division below to step into its dedicated space:
+            Welcome to Great Light Group. We build websites, apps and business systems that bring in customers, and produce cinematic visual media with deep human truth. Choose a division below to step into its dedicated space:
           </p>
         </div>
 
@@ -175,7 +175,7 @@ export default function GatewayPortal() {
               </h2>
 
               <p className="text-xs sm:text-sm text-[#57534e] leading-relaxed mb-6 font-sans">
-                High-throughput Go financial exchange backends, full-stack Next.js web applications, school administrative portals, and offline Flutter mobile readers engineered for determinism and zero downtime.
+                Booking websites, Mobile Money deposits, school portals and mobile apps for businesses in Ghana, built with Go, Next.js and Flutter. Websites from GH₵ 500.
               </p>
 
               {/* Badges / Tech Proof */}
@@ -190,7 +190,7 @@ export default function GatewayPortal() {
                   Flutter &amp; Dart
                 </span>
                 <span className="text-xs font-mono px-3 py-1 rounded-lg bg-[#faf8f5] text-[#44403c] border border-[#e7decb]">
-                  12 Core Offerings
+                  Websites from GH₵ 500
                 </span>
               </div>
 

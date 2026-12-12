@@ -67,7 +67,7 @@ export default function SoftwareFooter() {
               </li>
               <li>
                 <Link href="/software/services" className="hover:text-glg-emerald transition-colors">
-                  04 12 Software Services
+                  04 Offers &amp; Prices
                 </Link>
               </li>
               <li>

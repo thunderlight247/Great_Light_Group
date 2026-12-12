@@ -1,33 +1,33 @@
 'use client';
 
-import Link from 'next/link';
-import { Code2, Check, ArrowRight, Sparkles, Terminal } from 'lucide-react';
+import { Check, ArrowRight, Sparkles, Terminal } from 'lucide-react';
 import { SOFTWARE_SERVICES } from '@/data/portfolioData';
+import { selectOffer } from '@/data/offers';
 
 export default function SoftwareServicesOnly() {
   return (
-    <section id="services" className="py-24 md:py-36 relative border-b border-glg-gold/15 scroll-mt-20">
+    <section id="services" className="py-20 md:py-28 relative border-b border-glg-gold/15 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div>
             <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-3 flex items-center gap-2">
               <Terminal className="w-4 h-4" />
-              <span>Full-Stack Engineering &amp; Architecture Capabilities</span>
+              <span>What We Build With</span>
             </div>
             <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight">
-              12 Software Services <br />
+              {SOFTWARE_SERVICES.length} Areas of Engineering <br />
               <span className="font-normal italic text-glg-gold">
-                Engineered for Scale.
+                Behind Every Offer.
               </span>
             </h2>
           </div>
           <p className="max-w-md text-sm text-glg-text-secondary leading-relaxed">
-            Delivering transparent, measurable engineering outcomes. No unsupported claims; every service is backed by production codebases and automated CI/CD pipelines.
+            The same skills power a GH₵ 500 website and a custom payment system. If your project fits one of these areas, we can quote it.
           </p>
         </div>
 
-        {/* 12 Services Grid */}
+        {/* Engineering areas grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SOFTWARE_SERVICES.map((service) => (
             <div
@@ -69,9 +69,10 @@ export default function SoftwareServicesOnly() {
                 <div className="pt-5 mt-5 border-t border-white/5 flex items-center justify-between">
                   <a
                     href="#contact"
+                    onClick={() => selectOffer('custom-app')}
                     className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-white transition-colors"
                   >
-                    <span>Request Scoping</span>
+                    <span>Ask about this</span>
                     <ArrowRight className="w-3 h-3" />
                   </a>
                 </div>
@@ -85,20 +86,21 @@ export default function SoftwareServicesOnly() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase text-glg-gold mb-1">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Tailored Technical Architecture</span>
+              <span>Something Else in Mind?</span>
             </div>
             <h4 className="font-serif text-2xl font-bold text-white mb-1">
-              Have an urgent engineering deadline or bespoke architecture requirement?
+              Not sure which offer fits, or working to a deadline?
             </h4>
             <p className="text-xs text-glg-text-muted">
-              We provide architectural assessments, data model audits, and scoped quotes within 24 hours.
+              Tell us what you need and we&apos;ll reply with a written quote in cedis within 24 hours.
             </p>
           </div>
           <a
             href="#contact"
+            onClick={() => selectOffer('not-sure')}
             className="px-8 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shrink-0 shadow-emerald-glow hover:scale-105"
           >
-            Initiate Architecture Review
+            Help Me Choose
           </a>
         </div>
       </div>

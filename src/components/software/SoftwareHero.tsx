@@ -79,9 +79,9 @@ export default function SoftwareHero() {
             ref={titleRef}
             className="clamp-h1 font-serif font-black text-white tracking-tight leading-[0.94] mb-6"
           >
-            <span className="software-hero-line block">Engineered Rigor.</span>
+            <span className="software-hero-line block">Websites and apps</span>{' '}
             <span className="software-hero-line block text-transparent bg-clip-text bg-gradient-to-r from-glg-emerald via-glg-gold to-glg-emerald-accent italic font-normal">
-              Deterministic Scale.
+              that bring you customers.
             </span>
           </h1>
 
@@ -89,33 +89,40 @@ export default function SoftwareHero() {
             ref={subtitleRef}
             className="clamp-body text-glg-text-secondary max-w-2xl leading-relaxed"
           >
-            We build software with mathematical rigor. From high-concurrency Go exchange ledgers and full-stack Next.js web applications to cross-platform mobile readers and grounded AI engines.
+            Booking websites, Mobile Money deposits and custom apps for businesses in Ghana, from lodges and clinics to salons and schools. Websites start at GH₵ 500, built with the same engineering behind our Go exchange systems, Next.js web apps and Flutter mobile apps.
           </p>
         </div>
 
         {/* Action Buttons */}
         <div ref={ctaRef} className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="#projects"
+            href="#offers"
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
           >
             <Cpu className="w-4 h-4" />
-            <span>Explore Software Projects</span>
+            <span>See Offers &amp; Prices</span>
+          </a>
+
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-glg-emerald/40 transition-all"
+          >
+            <span>See Our Work</span>
           </a>
 
           <a
             href="#skills"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-glg-emerald/40 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono text-glg-text-secondary hover:text-white transition-colors"
           >
             <Terminal className="w-4 h-4 text-glg-emerald" />
-            <span>Inspect Tech Stack</span>
+            <span>Tech Stack</span>
           </a>
 
           <Link
             href="/software/services"
             className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-full text-xs font-mono text-glg-gold hover:text-white transition-colors"
           >
-            <span>View 12 Core Services</span>
+            <span>What&apos;s Included</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -145,9 +152,9 @@ export default function SoftwareHero() {
           </div>
           <div>
             <div className="text-xl sm:text-2xl font-serif font-bold text-white mb-1">
-              12 Services
+              GH₵ 500
             </div>
-            <div className="text-[10px] uppercase tracking-wider">Full-Stack Capabilities</div>
+            <div className="text-[10px] uppercase tracking-wider">Websites From</div>
           </div>
         </div>
       </div>

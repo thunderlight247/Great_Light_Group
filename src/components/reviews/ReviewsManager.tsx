@@ -17,6 +17,8 @@ import { ClientReview } from '@/data/reviewsData';
 
 interface ReviewsManagerProps {
   division: 'software' | 'media';
+  /** Reviews fetched at build time, shown immediately while the live list loads. */
+  initialReviews?: ClientReview[];
 }
 
 // The Cloudflare Worker API URL backed by Neon Postgres
@@ -24,11 +26,12 @@ const REVIEWS_API_URL =
   process.env.NEXT_PUBLIC_REVIEWS_API_URL ||
   'https://glg-reviews-api.greatlightgroup247.workers.dev';
 
-export default function ReviewsManager({ division }: ReviewsManagerProps) {
+export default function ReviewsManager({ division, initialReviews = [] }: ReviewsManagerProps) {
   const isSoftware = division === 'software';
 
-  const [reviews, setReviews] = useState<ClientReview[]>([]);
-  const [loading, setLoading] = useState(true);
+  const hasSnapshot = initialReviews.length > 0;
+  const [reviews, setReviews] = useState<ClientReview[]>(initialReviews);
+  const [loading, setLoading] = useState(!hasSnapshot);
   const [submitting, setSubmitting] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [filterRating, setFilterRating] = useState<number | 'all'>('all');
@@ -48,12 +51,11 @@ export default function ReviewsManager({ division }: ReviewsManagerProps) {
   // ── Fetch reviews from the Worker API on mount ──────────────────────────────
   useEffect(() => {
     const fetchReviews = async () => {
-      setLoading(true);
       setFetchError(null);
       try {
         const res = await fetch(`${REVIEWS_API_URL}/reviews?division=${division}`, {
           method: 'GET',
-          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(10000),
         });
         if (!res.ok) throw new Error(`Server returned ${res.status}`);
         const data = await res.json();
@@ -62,18 +64,24 @@ export default function ReviewsManager({ division }: ReviewsManagerProps) {
         if (fetched.length === 0) setShowForm(true);
       } catch (err) {
         console.error('Failed to load reviews:', err);
-        setFetchError('Could not load reviews right now. Please try again later.');
-        setShowForm(true);
+        // Keep the build-time reviews if we have them; only show an error when there is nothing to show.
+        if (!hasSnapshot) {
+          setFetchError('Could not load reviews right now. Please try again later.');
+          setShowForm(true);
+        }
       } finally {
         setLoading(false);
       }
     };
     fetchReviews();
-  }, [division]);
+  }, [division, hasSnapshot]);
 
   // ── Project options per division ────────────────────────────────────────────
   const projectOptions = isSoftware
     ? [
+        'Starter Website',
+        'Booking Website',
+        'Bookings and Deposits Website',
         'SchoolHub Administration Portal',
         'Fintech / Exchange Backend (Go)',
         'Custom Web Application (Next.js)',
@@ -93,7 +101,7 @@ export default function ReviewsManager({ division }: ReviewsManagerProps) {
       ];
 
   const quickHighlightTags = isSoftware
-    ? ['Zero Downtime', 'Fast Delivery', 'Clean Architecture', 'Exceptional Support', 'Highly Recommended']
+    ? ['Fast Delivery', 'Good Value', 'More Customers', 'Exceptional Support', 'Highly Recommended']
     : ['Cinematic Masterpiece', 'Master Color Science', 'Unposed & Reverent', 'Timeless Quality', 'Highly Recommended'];
 
   // ── Submit a new review to the Worker API ───────────────────────────────────

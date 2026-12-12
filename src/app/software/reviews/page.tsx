@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import SoftwareReviewsClient from '@/components/software/SoftwareReviewsClient';
+import { getReviewsAtBuild } from '@/lib/reviews';
 
 export const metadata: Metadata = {
-  title: 'Software Client Reviews & Engineering Feedback',
+  title: 'Software Client Reviews',
   description:
-    'Verified client feedback, uptime performance, and engineering reviews from organizations that commissioned custom software solutions from Great Light Group.',
+    'Reviews from schools, businesses and churches that had websites, apps and systems built by Great Light Group.',
   alternates: {
     canonical: '/software/reviews',
   },
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SoftwareReviewsPage() {
-  return <SoftwareReviewsClient />;
+export default async function SoftwareReviewsPage() {
+  const initialReviews = await getReviewsAtBuild('software');
+  return <SoftwareReviewsClient initialReviews={initialReviews} />;
 }

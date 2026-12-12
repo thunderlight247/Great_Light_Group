@@ -76,7 +76,7 @@ export const BRAND_DATA = {
   motto: 'In him we have light',
   tagline: 'Two Disciplines. One Considered Standard.',
   description:
-    'An independent dual-discipline practice engineering resilient software solutions and producing cinematic media. We build software with mathematical rigor and craft imagery with editorial intention.',
+    'An independent dual-discipline practice building websites, apps and business systems, and producing cinematic media. We build software with care and craft imagery with editorial intention.',
   email: 'greatlightgroup247@gmail.com',
   github: 'https://github.com/thunderlight247/',
   githubSecondary: 'https://github.com/johnseidu/',
@@ -128,7 +128,6 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     metrics: [
       { label: 'First Contentful Paint', value: '0.8s' },
       { label: 'Booking Friction Reduction', value: '75%' },
-      { label: 'Platform Availability', value: '99.9%' },
     ],
     deliverables: [
       'Next.js Web Portal',
@@ -189,17 +188,17 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     group: 'For Clients',
     groups: ['For Clients', 'Real World Systems', 'Complete'],
     client: 'Alba Medical Diagnostic Centre',
-    clientLocation: 'Takoradi / Western Region, Ghana',
+    clientLocation: 'Bolgatanga / Upper East Region, Ghana',
     description:
       'A comprehensive clinical diagnostic centre web application presenting medical laboratory services, ECG, ultrasound imaging, and pre-admission patient test scheduling.',
     problem:
       'Patients and referring clinics had no central digital index to review available clinical diagnostic tests, specimen collection protocols, or operating hours.',
     solution:
-      'Engineered an accessible, high-trust healthcare portal compliant with HEFRA healthcare standards, featuring categorized laboratory test registers and direct appointment scheduling.',
+      'Built an accessible, trustworthy healthcare website featuring categorized laboratory test registers and direct appointment scheduling.',
     architecture:
       'Next.js · React · TypeScript · Tailwind CSS · Framer Motion · Lenis · Clinical Triage Engine',
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Lenis'],
-    liveUrl: 'https://albamedical.vercel.app',
+    liveUrl: 'https://albamedicaldiagnostics.com',
     githubUrl: 'https://github.com/thunderlight247/alba_medical',
     status: 'Live',
     featured: true,
@@ -218,7 +217,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
       'Healthcare Laboratory Web System',
       'Diagnostic Tests Directory',
       'Patient Preparation Guides',
-      'HEFRA Standard Visual Architecture',
+      'Clear, High-Contrast Clinical Design',
     ],
   },
 
@@ -875,7 +874,7 @@ export const SOFTWARE_SERVICES: ServiceItem[] = [
     title: 'Custom Web Applications (Next.js & React)',
     category: 'software',
     description:
-      'High-performance, search-engine dominant web platforms engineered with Next.js App Router, TypeScript, and server-driven static rendering. Sub-second first-contentful paint across all networks.',
+      'High-performance, search-engine dominant web platforms engineered with Next.js App Router, TypeScript, and server-driven static rendering. Built to load fast on phones and slow mobile data.',
     deliverables: [
       'App Router Next.js architecture with clean component isolation',
       'Strict TypeScript interfaces across state and data pipelines',
@@ -931,11 +930,11 @@ export const SOFTWARE_SERVICES: ServiceItem[] = [
     title: 'Healthcare & Clinical Diagnostic Systems',
     category: 'software',
     description:
-      'High-trust digital infrastructure for diagnostic laboratories, medical clinics, and regional hospitals compliant with national health regulatory frameworks.',
+      'Clear, trustworthy websites for diagnostic laboratories, medical clinics, and regional hospitals, so patients can find services, preparation notes and opening hours.',
     deliverables: [
       'Clinical laboratory service directories with preparation notes',
       'Patient triage booking and specimen intake schedules',
-      'Hospital department schedules and NHIS accreditation modules',
+      'Hospital department schedules and NHIS information pages',
       'Accessible, mobile-optimized clinical hotline routing',
       'High-contrast readability standards for all demographic groups',
     ],
@@ -945,11 +944,11 @@ export const SOFTWARE_SERVICES: ServiceItem[] = [
     title: 'AI Document Intelligence & RAG Systems',
     category: 'software',
     description:
-      'Grounded artificial intelligence architectures that ingest technical manuals, academic slides, or enterprise reports to generate accurate summaries and concept flowcharts without hallucinations.',
+      'Grounded artificial intelligence architectures that ingest technical manuals, academic slides, or enterprise reports to generate summaries and concept flowcharts grounded in the source material.',
     deliverables: [
       'Deterministic document text extraction from PDFs and manuscripts',
       'Interactive DAG concept graphs powered by React Flow and Dagre',
-      'Strict context-bounded query prompting with zero external hallucinations',
+      'Answers kept to the uploaded documents to reduce made-up content',
       'Automated self-testing assessments and structured quiz modules',
       'Prisma ORM data persistence and session history management',
     ],
