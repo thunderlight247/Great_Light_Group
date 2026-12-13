@@ -7,6 +7,7 @@ import MediaNavbar from '@/components/media/MediaNavbar';
 import ReviewsManager from '@/components/reviews/ReviewsManager';
 import MediaFooter from '@/components/media/MediaFooter';
 import { ArrowLeft, Film } from 'lucide-react';
+import { MEDIA_URL } from '@/lib/routes';
 
 export default function MediaReviewsClient() {
   return (
@@ -20,7 +21,7 @@ export default function MediaReviewsClient() {
             {/* Breadcrumb Header */}
             <div className="mb-12">
               <Link
-                href="/media"
+                href={MEDIA_URL}
                 className="inline-flex items-center gap-2 text-xs font-mono text-[#b89047] hover:text-[#121115] transition-colors mb-4 font-semibold"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />

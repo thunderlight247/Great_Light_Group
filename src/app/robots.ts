@@ -1,11 +1,13 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/routes';
 
+/** Each site points search engines at its own sitemap. */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://greatlightgroup.com/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

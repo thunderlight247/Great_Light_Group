@@ -2,8 +2,9 @@ import type { Viewport } from 'next';
 
 /**
  * Everything under /software shares this layout: the light "client" theme, with the
- * developer page switching to the dark "dev" theme inside it. When the software division
- * moves to software.greatlightgroup.com, this file becomes that site's root layout.
+ * developer page switching to the dark "dev" theme inside it. On software.greatlightgroup.com
+ * (SITE_DIVISION=software) this folder becomes a route group, so these pages sit at the
+ * top level and this layout wraps all of them. See docs/SUBDOMAIN_SPLIT.md.
  */
 export const viewport: Viewport = {
   themeColor: '#f5f3ed',

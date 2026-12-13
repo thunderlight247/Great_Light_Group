@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { gsap } from 'gsap';
 import { Film, Camera, Play, ArrowRight, Aperture } from 'lucide-react';
 import { usePrefersReducedMotion } from '@/lib/motion/useMotion';
+import { MEDIA_ROUTES } from '@/lib/routes';
 
 const HERO_STILLS = [
   {
@@ -135,7 +136,7 @@ export default function MediaHero() {
           </a>
 
           <Link
-            href="/media/services"
+            href={MEDIA_ROUTES.services}
             className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-full text-xs font-mono text-[#9e7526] hover:text-[#121115] transition-colors font-semibold"
           >
             <span>View 4 Production Packages</span>

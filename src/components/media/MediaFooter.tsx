@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Film, Code2, Phone, Mail, Sparkles } from 'lucide-react';
 import { BRAND_DATA } from '@/data/portfolioData';
+import { GATEWAY_URL, MEDIA_ROUTES, MEDIA_URL, SOFTWARE_URL } from '@/lib/routes';
 
 export default function MediaFooter() {
   const scrollToTop = () => {
@@ -51,32 +52,32 @@ export default function MediaFooter() {
             </div>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/media#reels" className="text-[#4b4754] hover:text-[#b89047] transition-colors">
+                <Link href={MEDIA_ROUTES.reels} className="text-[#4b4754] hover:text-[#b89047] transition-colors">
                   01 Motion Reels (4K)
                 </Link>
               </li>
               <li>
-                <Link href="/media#photography" className="text-[#4b4754] hover:text-[#b89047] transition-colors">
+                <Link href={MEDIA_ROUTES.photography} className="text-[#4b4754] hover:text-[#b89047] transition-colors">
                   02 Editorial Photography
                 </Link>
               </li>
               <li>
-                <Link href="/media/services" className="text-[#4b4754] hover:text-[#b89047] transition-colors">
+                <Link href={MEDIA_ROUTES.services} className="text-[#4b4754] hover:text-[#b89047] transition-colors">
                   03 Production Services
                 </Link>
               </li>
               <li>
-                <Link href="/media/reviews" className="text-[#b89047] font-semibold hover:text-[#121115] transition-colors">
+                <Link href={MEDIA_ROUTES.reviews} className="text-[#b89047] font-semibold hover:text-[#121115] transition-colors">
                   04 Client Reviews
                 </Link>
               </li>
               <li>
-                <Link href="/media#ethos" className="text-[#4b4754] hover:text-[#b89047] transition-colors">
+                <Link href={MEDIA_ROUTES.ethos} className="text-[#4b4754] hover:text-[#b89047] transition-colors">
                   05 Creative Ethos
                 </Link>
               </li>
               <li>
-                <Link href="/media#contact" className="text-[#4b4754] hover:text-[#b89047] transition-colors">
+                <Link href={MEDIA_ROUTES.contact} className="text-[#4b4754] hover:text-[#b89047] transition-colors">
                   06 Book Production
                 </Link>
               </li>
@@ -97,7 +98,7 @@ export default function MediaFooter() {
                 Explore our high-throughput Go backends, Next.js applications, and Flutter mobile readers in our dedicated Technology portfolio.
               </p>
               <Link
-                href="/software"
+                href={SOFTWARE_URL}
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#059669] hover:text-[#047857] transition-colors"
               >
                 <span>Enter Technology Division</span>
@@ -114,13 +115,13 @@ export default function MediaFooter() {
           </div>
 
           <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-[#121115] transition-colors">
+            <Link href={GATEWAY_URL} className="hover:text-[#121115] transition-colors">
               Gateway
             </Link>
-            <Link href="/software" className="hover:text-[#059669] transition-colors">
+            <Link href={SOFTWARE_URL} className="hover:text-[#059669] transition-colors">
               Software
             </Link>
-            <Link href="/media" className="text-[#b89047] font-semibold hover:text-[#121115] transition-colors">
+            <Link href={MEDIA_URL} className="text-[#b89047] font-semibold hover:text-[#121115] transition-colors">
               Media
             </Link>
             <button

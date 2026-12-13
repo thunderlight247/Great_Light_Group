@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SOFTWARE_PROJECTS, SoftwareProject } from '@/data/portfolioData';
 import SoftwareProjectDetailClient from '@/components/software/SoftwareProjectDetailClient';
+import { swUrl, assetUrl, GATEWAY_SITE_URL } from '@/lib/routes';
 
 interface Props {
   params: {
@@ -24,8 +25,8 @@ export function generateMetadata({ params }: Props): Metadata {
     };
   }
 
-  const siteUrl = 'https://greatlightgroup.com';
-  const pageUrl = `${siteUrl}/software/projects/${project.id}`;
+  const pageUrl = swUrl(`/projects/${project.id}`);
+  const imageUrl = assetUrl(project.image);
 
   return {
     title: `${project.title} — ${project.subtitle}`,
@@ -40,7 +41,7 @@ export function generateMetadata({ params }: Props): Metadata {
       type: 'article',
       images: [
         {
-          url: project.image.startsWith('http') ? project.image : `${siteUrl}${project.image}`,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: `${project.title} Architectural Showcase`,
@@ -51,7 +52,7 @@ export function generateMetadata({ params }: Props): Metadata {
       card: 'summary_large_image',
       title: `${project.title} | Great Light Group`,
       description: project.description,
-      images: [project.image.startsWith('http') ? project.image : `${siteUrl}${project.image}`],
+      images: [imageUrl],
     },
     keywords: [
       project.title,
@@ -83,17 +84,15 @@ export default function SoftwareProjectDetailPage({ params }: Props) {
     author: {
       '@type': 'Organization',
       name: 'Great Light Group',
-      url: 'https://greatlightgroup.com',
+      url: GATEWAY_SITE_URL,
     },
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
-    url: `https://greatlightgroup.com/software/projects/${project.id}`,
-    image: project.image.startsWith('http')
-      ? project.image
-      : `https://greatlightgroup.com${project.image}`,
+    url: swUrl(`/projects/${project.id}`),
+    image: assetUrl(project.image),
   };
 
   return (

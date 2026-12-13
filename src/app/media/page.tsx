@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { mediaUrl } from '@/lib/routes';
 import MediaPageClient from '@/components/media/MediaPageClient';
 
 export const metadata: Metadata = {
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     'Cinematic wedding films, cultural documentaries, master color grading, and editorial photography by Great Light Atelier in Ghana and across the globe.',
   alternates: {
-    canonical: '/media',
+    canonical: mediaUrl(),
   },
   openGraph: {
     title: 'Media & Cinematic Atelier | Great Light Group',
     description:
       'Cinematic wedding films, cultural documentaries, master color grading, and editorial photography by Great Light Atelier.',
-    url: 'https://greatlightgroup.com/media',
+    url: mediaUrl(),
     type: 'website',
     images: [
       {

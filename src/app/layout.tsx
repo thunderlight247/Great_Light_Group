@@ -1,7 +1,19 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { SITE_DIVISION, SITE_URL, GATEWAY_SITE_URL } from '@/lib/routes';
 
-const siteUrl = 'https://greatlightgroup.com';
+const siteUrl = SITE_URL;
+const orgUrl = GATEWAY_SITE_URL;
+
+/**
+ * Fonts per site. The software pages only use Plus Jakarta Sans and JetBrains Mono
+ * (see .theme-client / .theme-dev in globals.css), so the software site skips the
+ * Playfair Display download that the gateway and media pages need.
+ */
+const FONT_FAMILIES =
+  SITE_DIVISION === 'software'
+    ? 'family=JetBrains+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800'
+    : 'family=JetBrains+Mono:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -12,7 +24,7 @@ export const metadata: Metadata = {
   description:
     'In him we have light. An authoritative dual-discipline studio in Ghana delivering full-stack engineered software solutions, enterprise web/mobile applications, and cinematic creative media production.',
   applicationName: 'Great Light Group',
-  authors: [{ name: 'Great Light Group', url: siteUrl }],
+  authors: [{ name: 'Great Light Group', url: orgUrl }],
   generator: 'Next.js',
   keywords: [
     'Great Light Group',
@@ -110,19 +122,19 @@ const organizationJsonLd = {
   '@graph': [
     {
       '@type': ['Organization', 'Corporation'],
-      '@id': 'https://greatlightgroup.com/#organization',
+      '@id': `${orgUrl}/#organization`,
       name: 'Great Light Group',
-      url: 'https://greatlightgroup.com',
+      url: orgUrl,
       logo: {
         '@type': 'ImageObject',
-        '@id': 'https://greatlightgroup.com/#logo',
-        url: 'https://greatlightgroup.com/android-chrome-512x512.png',
-        contentUrl: 'https://greatlightgroup.com/android-chrome-512x512.png',
+        '@id': `${orgUrl}/#logo`,
+        url: `${orgUrl}/android-chrome-512x512.png`,
+        contentUrl: `${orgUrl}/android-chrome-512x512.png`,
         caption: 'Great Light Group Logo',
         width: 512,
         height: 512,
       },
-      image: 'https://greatlightgroup.com/brand/logo.jpeg',
+      image: `${orgUrl}/brand/logo.jpeg`,
       description:
         'Authoritative dual-discipline enterprise providing full-stack software engineering and cinematic visual media production.',
       slogan: 'In him we have light. Two Disciplines. One Considered Standard.',
@@ -153,12 +165,12 @@ const organizationJsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://greatlightgroup.com/#website',
-      url: 'https://greatlightgroup.com',
+      '@id': `${orgUrl}/#website`,
+      url: orgUrl,
       name: 'Great Light Group',
       description: 'Software Engineering & Cinematic Creative Media',
       publisher: {
-        '@id': 'https://greatlightgroup.com/#organization',
+        '@id': `${orgUrl}/#organization`,
       },
       inLanguage: 'en-US',
     },
@@ -176,7 +188,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+          href={`https://fonts.googleapis.com/css2?${FONT_FAMILIES}&display=swap`}
           rel="stylesheet"
         />
         <script
@@ -184,7 +196,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-glg-bg text-glg-text-primary font-sans antialiased selection:bg-glg-gold selection:text-black overflow-x-hidden">
+      <body className={`${SITE_DIVISION === 'software' ? 'theme-client ' : ''}min-h-screen bg-glg-bg text-glg-text-primary font-sans antialiased selection:bg-glg-gold selection:text-black overflow-x-hidden`}>
         {children}
       </body>
     </html>

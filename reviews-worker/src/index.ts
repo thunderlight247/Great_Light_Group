@@ -15,6 +15,9 @@ export interface Env {
 const ALLOWED_ORIGINS = [
   'https://greatlightgroup.com',
   'https://www.greatlightgroup.com',
+  // The two division sites (docs/SUBDOMAIN_SPLIT.md)
+  'https://software.greatlightgroup.com',
+  'https://media.greatlightgroup.com',
   'http://localhost:3000',
   'http://localhost:3001',
   'http://localhost:3002',

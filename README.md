@@ -76,8 +76,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to preview
 # Run TypeScript and linter checks
 npm run lint
 
-# Compile production build
+# Compile production build (today's single site)
 npm run build
+
+# Build one division site (see docs/SUBDOMAIN_SPLIT.md)
+npm run build:software   # or build:media, build:gateway
 
 # Start production server locally
 npm run start

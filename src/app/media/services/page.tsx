@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { mediaUrl } from '@/lib/routes';
 import MediaServicesClient from '@/components/media/MediaServicesClient';
 
 export const metadata: Metadata = {
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     'Full-scope visual creation for high-fashion bridal clients, cultural institutions, and commercial brands. Explore our 4 bespoke creative production tiers.',
   alternates: {
-    canonical: '/media/services',
+    canonical: mediaUrl('/services'),
   },
   openGraph: {
     title: 'Media Services & Packages | Great Light Group',
     description:
       'Explore cinematography and photography packages: Matrimonial Cinema, Heritage Portraiture, Brand Motion, and Color Grading.',
-    url: 'https://greatlightgroup.com/media/services',
+    url: mediaUrl('/services'),
     type: 'website',
   },
 };

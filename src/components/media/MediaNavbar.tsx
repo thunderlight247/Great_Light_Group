@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X, ArrowUpRight, Film, Camera, Code2, ArrowLeft } from 'lucide-react';
 import { BRAND_DATA } from '@/data/portfolioData';
+import { GATEWAY_URL, MEDIA_ROUTES, SOFTWARE_URL } from '@/lib/routes';
 
 export default function MediaNavbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +32,7 @@ export default function MediaNavbar() {
           {/* Brand Mark & Title */}
           <div className="flex items-center gap-3.5">
             <Link
-              href="/"
+              href={GATEWAY_URL}
               className="group flex items-center gap-3 focus:outline-none rounded-xl"
               title="Return to Gateway"
             >
@@ -58,19 +59,19 @@ export default function MediaNavbar() {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-[#4b4754]">
-            <Link href="/media#reels" className="hover:text-[#b89047] transition-colors">
+            <Link href={MEDIA_ROUTES.reels} className="hover:text-[#b89047] transition-colors">
               01 Motion Reels
             </Link>
-            <Link href="/media#photography" className="hover:text-[#b89047] transition-colors">
+            <Link href={MEDIA_ROUTES.photography} className="hover:text-[#b89047] transition-colors">
               02 Photography
             </Link>
-            <Link href="/media/services" className="hover:text-[#b89047] transition-colors">
+            <Link href={MEDIA_ROUTES.services} className="hover:text-[#b89047] transition-colors">
               03 Services
             </Link>
-            <Link href="/media/reviews" className="hover:text-[#b89047] transition-colors text-[#b89047] font-semibold">
+            <Link href={MEDIA_ROUTES.reviews} className="hover:text-[#b89047] transition-colors text-[#b89047] font-semibold">
               04 Reviews
             </Link>
-            <Link href="/media#ethos" className="hover:text-[#b89047] transition-colors">
+            <Link href={MEDIA_ROUTES.ethos} className="hover:text-[#b89047] transition-colors">
               05 Creative Ethos
             </Link>
           </nav>
@@ -78,7 +79,7 @@ export default function MediaNavbar() {
           {/* Desktop Right Switcher & CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
-              href="/"
+              href={GATEWAY_URL}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono text-[#787280] hover:text-[#121115] hover:bg-black/5 transition-all"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -86,7 +87,7 @@ export default function MediaNavbar() {
             </Link>
 
             <Link
-              href="/software"
+              href={SOFTWARE_URL}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-[#10b981]/10 text-[#065f46] hover:text-white hover:bg-[#10b981] border border-[#10b981]/30 transition-all"
             >
               <Code2 className="w-3.5 h-3.5" />
@@ -123,7 +124,7 @@ export default function MediaNavbar() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <Link
-                href="/"
+                href={GATEWAY_URL}
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 text-xs font-mono font-bold rounded-lg text-center bg-black/5 text-[#4b4754] hover:text-[#121115] flex items-center justify-center gap-1.5"
               >
@@ -131,7 +132,7 @@ export default function MediaNavbar() {
                 <span>Portal Gate</span>
               </Link>
               <Link
-                href="/software"
+                href={SOFTWARE_URL}
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 text-xs font-mono font-bold rounded-lg text-center bg-[#10b981]/10 text-[#065f46] border border-[#10b981]/30 flex items-center justify-center gap-1.5"
               >
@@ -143,42 +144,42 @@ export default function MediaNavbar() {
 
           <div className="flex flex-col gap-3 pt-4 font-mono text-sm">
             <Link
-              href="/media#reels"
+              href={MEDIA_ROUTES.reels}
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 px-2 text-[#4b4754] hover:text-[#b89047]"
             >
               01 4K Motion Reels
             </Link>
             <Link
-              href="/media#photography"
+              href={MEDIA_ROUTES.photography}
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 px-2 text-[#4b4754] hover:text-[#b89047]"
             >
               02 Editorial Photography
             </Link>
             <Link
-              href="/media/services"
+              href={MEDIA_ROUTES.services}
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 px-2 text-[#4b4754] hover:text-[#b89047]"
             >
               03 Production Services
             </Link>
             <Link
-              href="/media/reviews"
+              href={MEDIA_ROUTES.reviews}
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 px-2 text-[#b89047] font-semibold hover:text-[#121115]"
             >
               04 Client Reviews
             </Link>
             <Link
-              href="/media#ethos"
+              href={MEDIA_ROUTES.ethos}
               onClick={() => setMobileMenuOpen(false)}
               className="py-1.5 px-2 text-[#4b4754] hover:text-[#b89047]"
             >
               05 Creative Ethos
             </Link>
             <Link
-              href="/media#contact"
+              href={MEDIA_ROUTES.contact}
               onClick={() => setMobileMenuOpen(false)}
               className="mt-3 text-center py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#b89047] text-white shadow-[0_4px_16px_rgba(184,144,71,0.25)]"
             >

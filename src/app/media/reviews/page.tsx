@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { mediaUrl } from '@/lib/routes';
 import MediaReviewsClient from '@/components/media/MediaReviewsClient';
 
 export const metadata: Metadata = {
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     'Read verified client feedback and editorial reviews from couples, brands, and institutions who commissioned Great Light Atelier for cinematography and photography.',
   alternates: {
-    canonical: '/media/reviews',
+    canonical: mediaUrl('/reviews'),
   },
   openGraph: {
     title: 'Media Client Reviews | Great Light Group',
     description:
       'Verified client feedback and reviews for Great Light Atelier cinematography and photography.',
-    url: 'https://greatlightgroup.com/media/reviews',
+    url: mediaUrl('/reviews'),
     type: 'website',
   },
 };

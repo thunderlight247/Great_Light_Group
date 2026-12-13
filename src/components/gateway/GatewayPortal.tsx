@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { BRAND_DATA } from '@/data/portfolioData';
 import { usePrefersReducedMotion } from '@/lib/motion/useMotion';
+import { MEDIA_URL, SOFTWARE_URL } from '@/lib/routes';
 
 export default function GatewayPortal() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -151,7 +152,7 @@ export default function GatewayPortal() {
         >
           {/* DIVISION 01: SOFTWARE & TECHNOLOGY */}
           <Link
-            href="/software"
+            href={SOFTWARE_URL}
             className="group relative rounded-3xl bg-white p-8 sm:p-10 flex flex-col justify-between border border-[#e7decb] hover:border-[#10b981] shadow-[0_10px_35px_-5px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_45px_-5px_rgba(16,185,129,0.15)] transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
           >
             {/* Subtle Top Sage/Emerald Ambient Wash */}
@@ -220,7 +221,7 @@ export default function GatewayPortal() {
 
           {/* DIVISION 02: MEDIA & CREATIVE */}
           <Link
-            href="/media"
+            href={MEDIA_URL}
             className="group relative rounded-3xl bg-white p-8 sm:p-10 flex flex-col justify-between border border-[#e7decb] hover:border-[#b89047] shadow-[0_10px_35px_-5px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_45px_-5px_rgba(184,144,71,0.15)] transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
           >
             {/* Subtle Top Gold/Amber Ambient Wash */}

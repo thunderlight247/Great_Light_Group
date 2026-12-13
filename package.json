@@ -4,7 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-site.mjs",
+    "build:all": "node scripts/build-site.mjs all",
+    "build:software": "node scripts/build-site.mjs software",
+    "build:media": "node scripts/build-site.mjs media",
+    "build:gateway": "node scripts/build-site.mjs gateway",
+    "build:next": "next build",
     "start": "next start"
   },
   "dependencies": {

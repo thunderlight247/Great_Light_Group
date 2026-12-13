@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { swUrl } from '@/lib/routes';
 import SoftwareProjectsClient from '@/components/software/SoftwareProjectsClient';
 
 export const metadata: Metadata = {
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     'Comprehensive engineering catalog of 16 production software systems, active client platforms, healthcare diagnostic systems, hospitality reservation engines, and Go distributed backends by Great Light Group.',
   alternates: {
-    canonical: '/software/projects',
+    canonical: swUrl('/projects'),
   },
   openGraph: {
     title: 'Software Projects & Production Systems | Great Light Group',
     description:
       'Authoritative engineering register: 16 verified software platforms across hospitality booking, clinical healthcare, financial ledgers, and cross-platform mobile apps.',
-    url: 'https://greatlightgroup.com/software/projects',
+    url: swUrl('/projects'),
     type: 'website',
     images: [
       {
