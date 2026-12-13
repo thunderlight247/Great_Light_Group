@@ -27,3 +27,7 @@ npx wrangler deploy
 `DATABASE_URL` must already be set as a secret (`npx wrangler secret put DATABASE_URL`). If `ADMIN_KEY` is missing or shorter than 16 characters, every admin action is refused.
 
 A good way to make a key: `openssl rand -base64 32`.
+
+## Automatic deploys
+
+Cloudflare Workers Builds deploys this Worker whenever `main` changes (root directory `reviews-worker`, deploy command `npx wrangler deploy`, no build command). Running `npx wrangler deploy` by hand still works too.
