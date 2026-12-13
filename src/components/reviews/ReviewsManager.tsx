@@ -110,9 +110,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
     if (!name.trim() || !comment.trim() || !city.trim()) return;
 
     setSubmitting(true);
-    const reviewId = `rev-real-${Date.now()}`;
     const payload = {
-      id: reviewId,
       division,
       name: name.trim(),
       city: city.trim(),
@@ -130,21 +128,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
       });
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
 
-      // Optimistically add to local state so the submitter sees it immediately
-      const newReview: ClientReview = {
-        id: reviewId,
-        category: division,
-        name: payload.name,
-        city: payload.city,
-        projectType: payload.projectType,
-        rating,
-        comment: payload.comment,
-        date: new Date().toISOString().split('T')[0],
-        verified: true,
-        helpfulCount: 0,
-        highlightTag: payload.highlightTag,
-      };
-      setReviews((prev) => [newReview, ...prev]);
+      // New reviews wait for approval, so they are not added to the public list here.
       setSubmittedSuccess(true);
       setName('');
       setCity('');
@@ -386,11 +370,12 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                   <CheckCircle className="w-9 h-9" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold">
-                  Your Review Has Been Published!
+                  Thank You for Your Review!
                 </h3>
                 <p className="text-sm opacity-80 max-w-md mx-auto leading-relaxed font-sans">
                   Thank you for reviewing Great Light Group ({isSoftware ? 'Software' : 'Media'}{' '}
-                  Division). Your feedback is now saved in our database and visible to all visitors.
+                  Division). We check every review before it goes on the site, so yours will
+                  appear here once it has been approved.
                 </p>
                 <button
                   onClick={() => setSubmittedSuccess(false)}
@@ -589,18 +574,18 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     {submitting ? (
                       <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Publishing…</span>
+                        <span>Sending…</span>
                       </>
                     ) : (
                       <>
-                        <span>Publish Real Review</span>
+                        <span>Send Review</span>
                         <Send className="w-3.5 h-3.5" />
                       </>
                     )}
                   </button>
 
                   <span className="text-[11px] font-mono text-current/60">
-                    Saved to database — visible to all visitors worldwide.
+                    Reviews appear on the site once we have checked them.
                   </span>
                 </div>
               </form>
@@ -677,6 +662,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       >
                         {rev.name}
                       </span>
+                      {rev.verified && (
                       <span
                         title="Verified Client Review"
                         className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
@@ -688,6 +674,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                         <ShieldCheck className="w-3 h-3" />
                         <span>Client</span>
                       </span>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-2 text-xs font-mono text-current/60 mt-1">
