@@ -72,9 +72,9 @@ Locally: `npm run build:software`, `npm run build:media`, `npm run build:gateway
 
 ## Switch-over (only once both subdomains work)
 
-6. On the existing greatlightgroup.com Pages project, add the environment variable
-   `SITE_DIVISION` = `gateway` (Production) and retry the latest deployment. The gateway
-   build then publishes `_redirects`:
+6. Switched on 13 Dec 2026. On Cloudflare Pages (`CF_PAGES=1`) a project with no
+   `SITE_DIVISION` now builds the gateway, so the existing greatlightgroup.com project
+   (great-light-group) publishes `_redirects` without any setting:
    ```
    /software             https://software.greatlightgroup.com/           301
    /software/*           https://software.greatlightgroup.com/:splat     301
@@ -85,7 +85,7 @@ Locally: `npm run build:software`, `npm run build:media`, `npm run build:gateway
    /media                https://media.greatlightgroup.com/              301
    /media/*              https://media.greatlightgroup.com/:splat        301
    ```
-   To undo, remove the variable and retry the deployment.
+   To undo, set `SITE_DIVISION` = `all` on great-light-group and retry the deployment.
 7. **Google:** add `software.greatlightgroup.com` and `media.greatlightgroup.com` as
    properties in Search Console and submit each `/sitemap.xml`. Point the Google Business
    Profile website at `https://software.greatlightgroup.com`.

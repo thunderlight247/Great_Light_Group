@@ -4,7 +4,7 @@
  *
  * Pick the site with SITE_DIVISION (or as the first argument: `node scripts/build-site.mjs media`).
  *
- *   SITE_DIVISION=all      (default) today's single site: greatlightgroup.com with
+ *   SITE_DIVISION=all      (default locally) the old single site: greatlightgroup.com with
  *                          /software and /media inside it. Same as a plain `next build`.
  *   SITE_DIVISION=software software.greatlightgroup.com (software pages at the top level)
  *   SITE_DIVISION=media    media.greatlightgroup.com (media pages at the top level)
@@ -28,7 +28,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIVISIONS = ['all', 'software', 'media', 'gateway'];
 
-const division = (process.argv[2] || process.env.SITE_DIVISION || 'all').trim().toLowerCase();
+// On Cloudflare Pages (CF_PAGES=1) a project with no SITE_DIVISION builds the
+// gateway, so greatlightgroup.com serves the front page and forwards the old
+// /software and /media links. The software and media projects set SITE_DIVISION.
+const defaultDivision = process.env.CF_PAGES === '1' ? 'gateway' : 'all';
+const division = (process.argv[2] || process.env.SITE_DIVISION || defaultDivision).trim().toLowerCase();
 if (!DIVISIONS.includes(division)) {
   console.error(`SITE_DIVISION must be one of ${DIVISIONS.join(', ')} (got "${division}")`);
   process.exit(1);
