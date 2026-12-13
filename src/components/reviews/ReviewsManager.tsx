@@ -214,8 +214,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
         <div
           className={`rounded-3xl p-6 sm:p-10 mb-12 border ${
             isSoftware
-              ? 'bg-[#0d1410] border-glg-emerald/30 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.85)]'
-              : 'bg-glg-bg-elevated border-[#e8decb] shadow-[0_15px_40px_rgba(0,0,0,0.06)]'
+              ? 'bg-glg-bg-elevated border-glg-emerald/30 shadow-editorial text-glg-text-primary'
+              : 'bg-white border-[#e8decb] shadow-[0_15px_40px_rgba(0,0,0,0.06)] text-[#121115]'
           }`}
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -296,7 +296,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                 className={`w-full py-3.5 px-6 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95 ${
                   isSoftware
                     ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
-                    : 'bg-[#b89047] text-glg-text-primary hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
+                    : 'bg-[#b89047] text-[#121115] hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
                 }`}
               >
                 <MessageSquarePlus className="w-4 h-4" />
@@ -313,8 +313,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
         <div
           className={`rounded-3xl p-8 sm:p-12 mb-12 text-center border ${
             isSoftware
-              ? 'bg-[#0d1410] border-glg-emerald/30 text-glg-text-primary'
-              : 'bg-glg-bg-elevated border-[#e8decb] text-[#121115] shadow-sm'
+              ? 'bg-glg-bg-elevated border-glg-emerald/30 shadow-editorial text-glg-text-primary'
+              : 'bg-white border-[#e8decb] text-[#121115] shadow-sm'
           }`}
         >
           <div
@@ -338,7 +338,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
               className={`py-3 px-7 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all inline-flex items-center gap-2 ${
                 isSoftware
                   ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
-                  : 'bg-[#b89047] text-glg-text-primary hover:bg-[#9e7526] shadow-sm'
+                  : 'bg-[#b89047] text-[#121115] hover:bg-[#9e7526] shadow-sm'
               }`}
             >
               <MessageSquarePlus className="w-4 h-4" />
@@ -354,8 +354,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
           <div
             className={`rounded-3xl p-7 sm:p-10 border transition-all animate-fadeIn ${
               isSoftware
-                ? 'bg-[#0d1410] border-glg-emerald/40 shadow-2xl text-glg-text-primary'
-                : 'bg-glg-bg-elevated border-[#e8decb] shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-[#121115]'
+                ? 'bg-glg-bg-elevated border-glg-emerald/40 shadow-editorial text-glg-text-primary'
+                : 'bg-white border-[#e8decb] shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-[#121115]'
             }`}
           >
             {submittedSuccess ? (
@@ -503,7 +503,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     }`}
                   >
                     {projectOptions.map((opt, i) => (
-                      <option key={i} value={opt} className={isSoftware ? 'bg-glg-bg-subtle text-glg-text-primary' : 'bg-glg-bg-elevated text-glg-onaccent'}>
+                      <option key={i} value={opt} className={isSoftware ? 'bg-glg-bg-subtle text-glg-text-primary' : 'bg-white text-[#121115]'}>
                         {opt}
                       </option>
                     ))}
@@ -525,7 +525,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                           highlightTag === tag
                             ? isSoftware
                               ? 'bg-glg-emerald text-glg-onaccent font-bold'
-                              : 'bg-[#b89047] text-glg-text-primary font-bold'
+                              : 'bg-[#b89047] text-[#121115] font-bold'
                             : isSoftware
                             ? 'bg-glg-line/5 border border-glg-line/10 text-glg-text-muted hover:text-glg-text-primary'
                             : 'bg-[#faf8f5] border border-[#e8decb] text-[#4b4754] hover:text-glg-onaccent'
@@ -568,7 +568,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     className={`w-full sm:w-auto px-8 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100 ${
                       isSoftware
                         ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
-                        : 'bg-[#b89047] text-glg-text-primary hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
+                        : 'bg-[#b89047] text-[#121115] hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
                     }`}
                   >
                     {submitting ? (
@@ -606,7 +606,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                 filterRating === 'all'
                   ? isSoftware
                     ? 'bg-glg-emerald text-glg-onaccent font-bold'
-                    : 'bg-[#b89047] text-glg-text-primary font-bold'
+                    : 'bg-[#b89047] text-[#121115] font-bold'
                   : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -622,7 +622,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     filterRating === star
                       ? isSoftware
                         ? 'bg-glg-emerald text-glg-onaccent font-bold'
-                        : 'bg-[#b89047] text-glg-text-primary font-bold'
+                        : 'bg-[#b89047] text-[#121115] font-bold'
                       : 'opacity-70 hover:opacity-100'
                   }`}
                 >
@@ -646,8 +646,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
               key={rev.id}
               className={`rounded-3xl p-6 sm:p-8 border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
                 isSoftware
-                  ? 'bg-[#0d1410] border-glg-emerald/20 hover:border-glg-emerald/60 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
-                  : 'bg-glg-bg-elevated border-[#e8decb] hover:border-[#b89047] shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_35px_rgba(184,144,71,0.12)]'
+                  ? 'bg-glg-bg-elevated border-glg-emerald/20 hover:border-glg-emerald/60 shadow-editorial text-glg-text-primary'
+                  : 'bg-white text-[#121115] border-[#e8decb] hover:border-[#b89047] shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_35px_rgba(184,144,71,0.12)]'
               }`}
             >
               <div>

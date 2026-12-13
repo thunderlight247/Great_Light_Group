@@ -368,7 +368,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               )}
 
               {/* Direct Actions Card */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#0d1410] to-glg-bg-subtle border border-glg-emerald/30 space-y-4">
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-glg-bg-elevated to-glg-bg-subtle border border-glg-emerald/30 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-widest text-glg-emerald font-bold block">
                   Want something like this?
                 </span>
