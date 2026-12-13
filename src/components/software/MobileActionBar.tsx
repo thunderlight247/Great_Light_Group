@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { BRAND_DATA } from '@/data/portfolioData';
 import { SW_ROUTES } from '@/lib/routes';
@@ -12,6 +13,8 @@ import { SW_ROUTES } from '@/lib/routes';
  */
 export default function MobileActionBar() {
   const [show, setShow] = useState(false);
+  const pathname = usePathname() || '';
+  const onPrices = pathname.replace(/\/$/, '').endsWith('/services');
 
   useEffect(() => {
     const contact = document.getElementById('contact');
@@ -42,8 +45,12 @@ export default function MobileActionBar() {
       aria-hidden={!show}
     >
       <div className="flex gap-2">
-        <Link href={SW_ROUTES.services} tabIndex={show ? 0 : -1} className="sw-btn sw-btn-ghost flex-1 !min-h-[46px] bg-glg-bg-elevated">
-          See prices
+        <Link
+          href={onPrices ? '#contact' : SW_ROUTES.services}
+          tabIndex={show ? 0 : -1}
+          className="sw-btn sw-btn-ghost flex-1 !min-h-[46px] bg-glg-bg-elevated"
+        >
+          {onPrices ? 'Ask for a quote' : 'See prices'}
         </Link>
         <a
           href={`https://wa.me/${BRAND_DATA.softwareWhatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(

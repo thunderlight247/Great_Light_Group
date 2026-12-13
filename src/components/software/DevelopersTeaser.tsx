@@ -10,7 +10,7 @@ const STACK = ['Go', 'TypeScript', 'Next.js', 'PostgreSQL', 'Flutter', 'Docker',
  * to their own page, so business owners don't have to read about the stack.
  */
 export default function DevelopersTeaser() {
-  const systems = SOFTWARE_PROJECTS.filter((p) => p.groups.includes('Real World Systems')).length;
+  const systems = SOFTWARE_PROJECTS.length;
 
   return (
     <section className="theme-dev theme-section py-20 md:py-24" aria-labelledby="dev-teaser-title">
@@ -22,7 +22,7 @@ export default function DevelopersTeaser() {
           </h2>
           <p className="text-glg-text-secondary leading-relaxed mb-6 max-w-xl">
             Looking at us as a technical partner, or checking how a site is built before you hire us? The developer
-            page has our stack, how we build and {systems} systems with their architecture and code links.
+            page has our stack, how we build and all {systems} of our projects with their stack and code links.
           </p>
           <ul className="flex flex-wrap gap-2 mb-8" aria-label="Main stack">
             {STACK.map((t) => (

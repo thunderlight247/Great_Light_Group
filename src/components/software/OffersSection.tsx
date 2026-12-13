@@ -16,14 +16,17 @@ import { sw } from '@/lib/routes';
 interface OffersSectionProps {
   /** "summary" shows the four offer cards only; "full" adds what's included, care plans, steps and FAQ. */
   variant?: 'summary' | 'full';
+  /** Render the heading as the page's h1 (used on the prices page). */
+  asPageTitle?: boolean;
 }
 
-export default function OffersSection({ variant = 'full' }: OffersSectionProps) {
+export default function OffersSection({ variant = 'full', asPageTitle = false }: OffersSectionProps) {
+  const Heading = asPageTitle ? 'h1' : 'h2';
   const isFull = variant === 'full';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section id="offers" className="py-20 md:py-28 relative border-b border-glg-gold/15 scroll-mt-20">
+    <section id="offers" className={`${asPageTitle ? 'pt-32 md:pt-40 pb-20 md:pb-28' : 'py-20 md:py-28'} relative border-b border-glg-gold/15 scroll-mt-20`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
@@ -32,10 +35,10 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
               <Tag className="w-4 h-4" />
               <span>Offers &amp; Prices</span>
             </div>
-            <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight">
+            <Heading className={`${asPageTitle ? 'clamp-h1' : 'clamp-h2'} font-serif font-bold text-glg-text-primary tracking-tight`}>
               Four ways to get online, <br />
               <span className="font-semibold text-glg-gold">with the price up front.</span>
-            </h2>
+            </Heading>
           </div>
           <p className="max-w-md text-sm text-glg-text-secondary leading-relaxed">
             Each offer has a starting price and a launch date. Tell us about your business and you get a

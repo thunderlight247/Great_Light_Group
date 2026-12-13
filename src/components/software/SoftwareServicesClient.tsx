@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowRight, Terminal } from 'lucide-react';
 import SmoothScroll from '@/components/SmoothScroll';
 import SoftwareNavbar from '@/components/software/SoftwareNavbar';
-import SoftwareServicesOnly from '@/components/software/SoftwareServicesOnly';
 import OffersSection from '@/components/software/OffersSection';
 import SoftwareEnquiry from '@/components/software/SoftwareEnquiry';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
-import { ArrowLeft, Terminal } from 'lucide-react';
-import { sw } from '@/lib/routes';
+import MobileActionBar from '@/components/software/MobileActionBar';
+import { SW_ROUTES } from '@/lib/routes';
 
 export default function SoftwareServicesClient() {
   return (
@@ -16,40 +16,29 @@ export default function SoftwareServicesClient() {
       <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-glg-onaccent">
         <SoftwareNavbar />
 
-        <main className="relative z-10 pt-36 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Breadcrumb Header */}
-            <div className="mb-10">
-              <Link
-                href={sw('/')}
-                className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-glg-text-primary transition-colors mb-4"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Return to Software Division Home</span>
-              </Link>
+        <main className="relative z-10 pb-20">
+          {/* Offers, care plans, how it works and FAQ (its heading is this page's h1) */}
+          <OffersSection variant="full" asPageTitle />
 
-              <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-2 flex items-center gap-2">
-                <Terminal className="w-4 h-4" />
-                <span>Offers, Prices &amp; How We Work</span>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Technical detail lives on the developer page */}
+            <div className="mt-16 theme-dev theme-section rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-glg-emerald/15 text-glg-emerald">
+                  <Terminal className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="text-lg font-semibold text-glg-text-primary">Want the technical details?</h2>
+                  <p className="mt-1 max-w-xl text-sm text-glg-text-secondary leading-relaxed">
+                    Our stack, how we handle payments and bookings, and the code behind each project are on the developer page.
+                  </p>
+                </div>
               </div>
-              <h1 className="clamp-h1 font-serif font-black text-glg-text-primary tracking-tight leading-[0.95] mb-4">
-                Websites &amp; Apps, <br />
-                <span className="text-glg-gold font-semibold">Priced Up Front.</span>
-              </h1>
-              <p className="max-w-2xl text-sm text-glg-text-secondary leading-relaxed">
-                Four offers for businesses in Ghana, from a GH₵ 500 starter website to custom apps and payment systems. Each one comes with a launch date, a written quote and a care plan to keep it running.
-              </p>
+              <Link href={SW_ROUTES.developers} className="sw-btn sw-btn-ghost shrink-0">
+                For developers
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-
-          </div>
-
-          {/* Offers, care plans, how it works and FAQ */}
-          <OffersSection variant="full" />
-
-          {/* Engineering areas behind the offers */}
-          <SoftwareServicesOnly />
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {/* Direct Consultation */}
             <div className="mt-20">
@@ -59,6 +48,7 @@ export default function SoftwareServicesClient() {
         </main>
 
         <SoftwareFooter />
+        <MobileActionBar />
       </div>
     </SmoothScroll>
   );

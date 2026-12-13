@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Github,
   CheckCircle2,
-  Terminal,
   Laptop,
   ArrowRight,
   ArrowLeft,
@@ -25,7 +24,7 @@ import SoftwareFooter from '@/components/software/SoftwareFooter';
 import LivePreviewModal from '@/components/LivePreviewModal';
 import ClientSitesGallery from '@/components/software/ClientSitesGallery';
 import { SOFTWARE_PROJECTS, SoftwareProject, ProjectGroup } from '@/data/portfolioData';
-import { sw } from '@/lib/routes';
+import { sw, SW_ROUTES } from '@/lib/routes';
 
 export default function SoftwareProjectsClient() {
   const [activeGroup, setActiveGroup] = useState<string>('All');
@@ -112,65 +111,25 @@ export default function SoftwareProjectsClient() {
               className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-glg-text-primary transition-colors mb-4"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return to Software Division Home</span>
+              <span>Back to Software home</span>
             </Link>
 
-            <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-2 flex items-center gap-2">
-              <Terminal className="w-4 h-4" />
-              <span>Complete Engineering Register &amp; Production Deployments</span>
-            </div>
-            <h1 className="clamp-h1 font-serif font-black text-glg-text-primary tracking-tight leading-[0.95] mb-4">
-              Production Systems &amp; <br />
-              <span className="text-glg-gold font-semibold">
-                Client Software Catalog.
-              </span>
+            <p className="sw-eyebrow mb-3">Our work</p>
+            <h1 className="clamp-h1 font-serif font-bold text-glg-text-primary tracking-tight leading-[0.95] mb-4">
+              Every site and app <br />
+              <span className="text-glg-gold font-semibold">we&rsquo;ve built.</span>
             </h1>
-            <p className="max-w-3xl text-xs sm:text-sm text-glg-text-secondary leading-relaxed font-sans">
-              Authoritative register of full-stack web platforms, distributed Go backends, mobile Flutter applications, and clinical/hospitality booking engines engineered and shipped by Great Light Group. Grouped by client deliverables, real-world utility, and development status.
+            <p className="max-w-2xl text-base text-glg-text-secondary leading-relaxed">
+              Websites for lodges, clinics, salons and shops across Ghana, plus the apps and systems we build for ourselves.
+              Search by name or town, or filter to see only client work.
             </p>
-          </div>
-
-          {/* Metrics Quick Summary Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-10">
-            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
-              <span className="text-xs font-mono uppercase tracking-wider text-glg-emerald block mb-1">
-                Total Systems
-              </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">16</span>
-              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
-                Verified Codebases
-              </span>
-            </div>
-
-            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
-              <span className="text-xs font-mono uppercase tracking-wider text-glg-gold block mb-1">
-                Client Platforms
-              </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">10</span>
-              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
-                Active Organizations
-              </span>
-            </div>
-
-            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
-              <span className="text-xs font-mono uppercase tracking-wider text-glg-emerald-accent block mb-1">
-                Real-World Systems
-              </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">12</span>
-              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
-                Operational Utility
-              </span>
-            </div>
-
-            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
-              <span className="text-xs font-mono uppercase tracking-wider text-amber-400 block mb-1">
-                Active Engineering
-              </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">3</span>
-              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
-                Go &amp; AI Backends
-              </span>
-            </div>
+            <p className="mt-3 text-sm text-glg-text-muted">
+              Looking for the stack and code?{' '}
+              <Link href={SW_ROUTES.developers} className="text-glg-emerald underline underline-offset-4 hover:text-glg-text-primary">
+                See the developer page
+              </Link>
+              .
+            </p>
           </div>
 
           {/* Search & Filter Controls */}
@@ -182,8 +141,8 @@ export default function SoftwareProjectsClient() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by project name, client, tech stack (e.g. Next.js, Go, Flutter, Hospital, Booking)..."
-                className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald text-xs font-mono text-glg-text-primary placeholder:text-zinc-500 focus:outline-none transition-all shadow-inner"
+                placeholder="Search by name, town or type (lodge, clinic, salon...)"
+                className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald text-base text-glg-text-primary placeholder:text-glg-text-muted focus:outline-none transition-all shadow-inner"
               />
               {searchQuery && (
                 <button
@@ -246,7 +205,7 @@ export default function SoftwareProjectsClient() {
             {/* Results Count */}
             <div className="text-xs font-mono text-glg-text-muted pt-2 flex items-center justify-between">
               <span>
-                Showing {filteredProjects.length} of {SOFTWARE_PROJECTS.length} engineering projects
+                Showing {filteredProjects.length} of {SOFTWARE_PROJECTS.length} projects
               </span>
               {(activeGroup !== 'All' || selectedCategory !== 'All' || searchQuery) && (
                 <button

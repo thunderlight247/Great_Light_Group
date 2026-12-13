@@ -26,7 +26,7 @@ export default function SoftwareReviewsClient({ initialReviews = [] }: { initial
                 className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-glg-text-primary transition-colors mb-4"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Return to Software Division Home</span>
+                <span>Back to Software home</span>
               </Link>
 
               <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-2 flex items-center gap-2">
