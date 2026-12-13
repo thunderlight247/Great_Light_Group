@@ -12,6 +12,125 @@
   --color-emerald-accent: #10b981;
   --color-text-primary: #f8fafc;
   --color-text-muted: #94a3b8;
+
+  /* Theme tokens ("R G B"). These defaults are the original dark look used by the
+     gateway and the media division; .theme-client and .theme-dev override them. */
+  --glg-bg: 7 11 9;
+  --glg-bg-elevated: 13 20 16;
+  --glg-bg-subtle: 18 28 22;
+  --glg-bg-border: rgba(201, 164, 91, 0.15);
+  --glg-emerald: 16 185 129;
+  --glg-emerald-glow: 5 150 105;
+  --glg-emerald-dark: 6 78 59;
+  --glg-emerald-accent: 52 211 153;
+  --glg-gold: 201 164 91;
+  --glg-gold-bright: 230 200 117;
+  --glg-gold-champagne: 245 230 184;
+  --glg-gold-dark: 148 117 50;
+  --glg-gold-glow: rgba(201, 164, 91, 0.25);
+  --glg-text-primary: 248 250 252;
+  --glg-text-secondary: 203 213 225;
+  --glg-text-muted: 148 163 184;
+  --glg-text-gold: 230 200 117;
+  --glg-onaccent: 0 0 0;
+  --glg-line: 255 255 255;
+  --glg-shadow-ink: 0 0 0;
+  --glg-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+  --glg-shadow-hover: 0 20px 50px -10px rgba(201, 164, 91, 0.15), 0 0 30px rgba(16, 185, 129, 0.1);
+  --glg-shadow-gold: 0 0 30px rgba(201, 164, 91, 0.2);
+  --glg-shadow-emerald: 0 0 30px rgba(16, 185, 129, 0.2);
+  --glg-glass: rgba(13, 20, 16, 0.7);
+  --glg-glass-nav: rgba(7, 11, 9, 0.82);
+}
+
+/* Software division, business owners: light "paper" look from the brand's own
+   palette (paper #f5f3ed, forest green #24583e, antique gold). Built for phones in
+   daylight: every text colour here passes WCAG AA (4.5:1) on the paper background. */
+.theme-client {
+  /* One clear sans face for business owners; the mono "code" labels become plain sans too. */
+  --font-serif: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  --glg-bg: 245 243 237;
+  --glg-bg-elevated: 251 250 246;
+  --glg-bg-subtle: 236 232 221;
+  --glg-bg-border: rgba(21, 37, 29, 0.1);
+  --glg-emerald: 36 88 62;
+  --glg-emerald-glow: 27 67 47;
+  --glg-emerald-dark: 222 235 226;
+  --glg-emerald-accent: 27 67 47;
+  --glg-gold: 138 106 36;
+  --glg-gold-bright: 122 93 30;
+  --glg-gold-champagne: 110 84 26;
+  --glg-gold-dark: 201 164 91;
+  --glg-gold-glow: rgba(201, 164, 91, 0.18);
+  --glg-text-primary: 21 37 29;
+  --glg-text-secondary: 58 74 65;
+  --glg-text-muted: 94 106 98;
+  --glg-text-gold: 122 93 30;
+  --glg-onaccent: 245 243 237;
+  --glg-line: 21 37 29;
+  --glg-shadow-ink: 21 37 29;
+  --glg-shadow: 0 1px 2px rgba(21, 37, 29, 0.05), 0 12px 32px -16px rgba(21, 37, 29, 0.22);
+  --glg-shadow-hover: 0 2px 4px rgba(21, 37, 29, 0.06), 0 20px 40px -18px rgba(21, 37, 29, 0.3);
+  --glg-shadow-gold: 0 8px 24px -12px rgba(138, 106, 36, 0.35);
+  --glg-shadow-emerald: 0 8px 24px -10px rgba(36, 88, 62, 0.45);
+  --glg-glass: rgba(251, 250, 246, 0.9);
+  --glg-glass-nav: rgba(245, 243, 237, 0.88);
+  color-scheme: light;
+}
+
+/* Software division, developers: dark forest "terminal" look. Same brand green and
+   gold, lifted so they read on dark; all text colours pass AA on the dark surface. */
+.theme-dev {
+  --font-serif: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --glg-bg: 12 20 16;
+  --glg-bg-elevated: 18 30 24;
+  --glg-bg-subtle: 26 42 34;
+  --glg-bg-border: rgba(236, 241, 237, 0.08);
+  --glg-emerald: 95 191 138;
+  --glg-emerald-glow: 72 160 112;
+  --glg-emerald-dark: 20 60 42;
+  --glg-emerald-accent: 134 220 170;
+  --glg-gold: 217 183 106;
+  --glg-gold-bright: 230 200 130;
+  --glg-gold-champagne: 240 225 185;
+  --glg-gold-dark: 170 140 70;
+  --glg-gold-glow: rgba(217, 183, 106, 0.18);
+  --glg-text-primary: 236 241 237;
+  --glg-text-secondary: 185 196 188;
+  --glg-text-muted: 142 155 146;
+  --glg-text-gold: 230 200 130;
+  --glg-onaccent: 10 18 14;
+  --glg-line: 236 241 237;
+  --glg-shadow-ink: 0 0 0;
+  --glg-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  --glg-shadow-hover: 0 20px 40px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(95, 191, 138, 0.25);
+  --glg-shadow-gold: 0 8px 24px -12px rgba(217, 183, 106, 0.3);
+  --glg-shadow-emerald: 0 8px 24px -10px rgba(95, 191, 138, 0.35);
+  --glg-glass: rgba(18, 30, 24, 0.85);
+  --glg-glass-nav: rgba(12, 20, 16, 0.86);
+  color-scheme: dark;
+}
+
+.theme-client,
+.theme-dev {
+  background-color: rgb(var(--glg-bg));
+  color: rgb(var(--glg-text-primary));
+}
+
+/* Overscroll and the area behind the page match the active software theme. */
+html:has(.theme-client) {
+  background-color: #f5f3ed;
+}
+html:has(.theme-client) body {
+  background-color: #f5f3ed;
+  color: #15251d;
+}
+html:has(.theme-dev:not(.theme-section)),
+html:has(.theme-dev:not(.theme-section)) body {
+  background-color: #0c1410;
+  color: #ecf1ed;
 }
 
 html {
@@ -85,22 +204,98 @@ button, a, input, select, textarea {
 
 /* Glassmorphism Surface Utilities */
 .glass-panel {
-  background: rgba(13, 20, 16, 0.7);
+  background: var(--glg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 164, 91, 0.15);
+  border: 1px solid var(--glg-bg-border);
 }
 
 .glass-panel:hover {
   border-color: rgba(201, 164, 91, 0.35);
-  box-shadow: 0 10px 40px -10px rgba(201, 164, 91, 0.15), 0 0 30px rgba(16, 185, 129, 0.08);
+  box-shadow: var(--glg-shadow-hover);
 }
 
 .glass-nav {
-  background: rgba(7, 11, 9, 0.82);
+  background: var(--glg-glass-nav);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(201, 164, 91, 0.15);
+  border-bottom: 1px solid var(--glg-bg-border);
+}
+
+/* Light and dev themes: solid cards (no blur) so phones don't repaint blurred layers on scroll. */
+.theme-client .glass-panel,
+.theme-dev .glass-panel {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Visible keyboard focus everywhere in the software themes. */
+.theme-client :focus-visible,
+.theme-dev :focus-visible {
+  outline: 2px solid rgb(var(--glg-emerald));
+  outline-offset: 2px;
+}
+
+/* Small reusable software UI pieces. */
+.sw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--glg-emerald));
+}
+
+.sw-h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: rgb(var(--glg-text-primary));
+}
+
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.sw-btn:active { transform: scale(0.98); }
+.sw-btn-primary {
+  background: rgb(var(--glg-emerald));
+  color: rgb(var(--glg-onaccent));
+}
+.sw-btn-primary:hover { background: rgb(var(--glg-emerald-glow)); }
+.sw-btn-ghost {
+  border: 1px solid rgb(var(--glg-line) / 0.16);
+  color: rgb(var(--glg-text-primary));
+}
+.sw-btn-ghost:hover { border-color: rgb(var(--glg-emerald)); color: rgb(var(--glg-emerald)); }
+
+.sw-card {
+  background: rgb(var(--glg-bg-elevated));
+  border: 1px solid rgb(var(--glg-line) / 0.09);
+  border-radius: 1.25rem;
+  box-shadow: var(--glg-shadow);
+}
+
+/* Code blocks on the developer page. */
+.sw-code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  background: rgb(var(--glg-bg));
+  border: 1px solid rgb(var(--glg-line) / 0.1);
+  border-radius: 0.9rem;
 }
 
 /* Ambient glow accents */

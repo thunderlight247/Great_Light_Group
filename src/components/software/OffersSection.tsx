@@ -11,6 +11,7 @@ import {
   OFFERS_FAQ,
   selectOffer,
 } from '@/data/offers';
+import { sw } from '@/lib/routes';
 
 interface OffersSectionProps {
   /** "summary" shows the four offer cards only; "full" adds what's included, care plans, steps and FAQ. */
@@ -31,9 +32,9 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
               <Tag className="w-4 h-4" />
               <span>Offers &amp; Prices</span>
             </div>
-            <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight">
+            <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight">
               Four ways to get online, <br />
-              <span className="font-normal italic text-glg-gold">with the price up front.</span>
+              <span className="font-semibold text-glg-gold">with the price up front.</span>
             </h2>
           </div>
           <p className="max-w-md text-sm text-glg-text-secondary leading-relaxed">
@@ -53,19 +54,19 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
               }`}
             >
               {offer.featured && (
-                <span className="absolute -top-3 left-6 text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-glg-gold text-black">
+                <span className="absolute -top-3 left-6 text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-glg-gold text-glg-onaccent">
                   Most popular
                 </span>
               )}
 
-              <h3 className="font-serif font-bold text-xl text-white mb-1">{offer.name}</h3>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-glg-text-muted mb-4">
+              <h3 className="font-serif font-bold text-xl text-glg-text-primary mb-1">{offer.name}</h3>
+              <div className="text-xs font-mono uppercase tracking-wider text-glg-text-muted mb-4">
                 {offer.bestFor}
               </div>
 
               <div className="mb-4">
                 <div className="font-serif text-3xl font-black text-glg-gold">{offer.price}</div>
-                <div className="text-[11px] font-mono text-glg-text-muted">{offer.priceNote}</div>
+                <div className="text-xs font-mono text-glg-text-muted">{offer.priceNote}</div>
               </div>
 
               <div className="flex items-center gap-2 text-xs text-glg-emerald font-mono mb-4">
@@ -76,8 +77,8 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
               <p className="text-sm text-glg-text-secondary leading-relaxed mb-6">{offer.line}</p>
 
               {isFull && (
-                <div className="mb-6 pt-4 border-t border-white/10">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-glg-gold mb-3 font-semibold">
+                <div className="mb-6 pt-4 border-t border-glg-line/10">
+                  <div className="text-xs font-mono uppercase tracking-wider text-glg-gold mb-3 font-semibold">
                     What you get
                   </div>
                   <ul className="space-y-2">
@@ -91,20 +92,20 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
 
                   <dl className="mt-5 space-y-3 text-xs leading-relaxed">
                     <div>
-                      <dt className="font-semibold text-white">Who it&apos;s for</dt>
+                      <dt className="font-semibold text-glg-text-primary">Who it&apos;s for</dt>
                       <dd className="text-glg-text-muted">{offer.whoItsFor}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-white">What we need from you</dt>
+                      <dt className="font-semibold text-glg-text-primary">What we need from you</dt>
                       <dd className="text-glg-text-muted">{offer.needFromYou}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-white">Care plan</dt>
+                      <dt className="font-semibold text-glg-text-primary">Care plan</dt>
                       <dd className="text-glg-text-muted">{offer.carePlan}</dd>
                     </div>
                     {offer.builtBefore && (
                       <div>
-                        <dt className="font-semibold text-white">Built before for</dt>
+                        <dt className="font-semibold text-glg-text-primary">Built before for</dt>
                         <dd className="text-glg-text-muted">{offer.builtBefore}</dd>
                       </div>
                     )}
@@ -117,8 +118,8 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
                 onClick={() => selectOffer(offer.id)}
                 className={`mt-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all hover:scale-[1.03] ${
                   offer.featured
-                    ? 'bg-glg-emerald text-black hover:bg-glg-emerald-accent shadow-emerald-glow'
-                    : 'bg-white/5 text-white border border-white/15 hover:border-glg-emerald/50'
+                    ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
+                    : 'bg-glg-line/5 text-glg-text-primary border border-glg-line/15 hover:border-glg-emerald/50'
                 }`}
               >
                 <span>{offer.button}</span>
@@ -135,8 +136,8 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
               site online, safe and up to date.
             </p>
             <Link
-              href="/software/services"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-white transition-colors shrink-0"
+              href={sw('/services')}
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-glg-text-primary transition-colors shrink-0"
             >
               <span>See what&apos;s included</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -152,14 +153,14 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
                 <ShieldCheck className="w-4 h-4" />
                 <span>Monthly care plans</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">{CARE_PLANS_LINE}</h3>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-glg-text-primary mb-2">{CARE_PLANS_LINE}</h3>
               <p className="text-sm text-glg-text-muted mb-8">
                 Billed monthly in advance. The yearly fee for your web address is paid separately.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {CARE_PLANS.map((plan) => (
                   <div key={plan.id} className="rounded-2xl glass-panel p-6 flex flex-col">
-                    <h4 className="font-serif font-bold text-lg text-white mb-2">{plan.name}</h4>
+                    <h4 className="font-serif font-bold text-lg text-glg-text-primary mb-2">{plan.name}</h4>
                     <div className="mb-4">
                       <span className="font-serif text-2xl font-black text-glg-gold">{plan.price}</span>{' '}
                       <span className="text-xs font-mono text-glg-text-muted">{plan.priceNote}</span>
@@ -168,7 +169,7 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
                     <a
                       href="#contact"
                       onClick={() => selectOffer(plan.id)}
-                      className="mt-auto inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-white transition-colors"
+                      className="mt-auto inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-glg-text-primary transition-colors"
                     >
                       <span>Choose a care plan</span>
                       <ArrowRight className="w-3 h-3" />
@@ -184,7 +185,7 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
                 <Users className="w-4 h-4" />
                 <span>How it works</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-8">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-glg-text-primary mb-8">
                 From your first message to a live site in six steps.
               </h3>
               <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -193,7 +194,7 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
                     <div className="font-mono text-xs font-bold text-glg-emerald mb-3">
                       {String(i + 1).padStart(2, '0')}
                     </div>
-                    <div className="font-serif font-bold text-white mb-1">{step.title}</div>
+                    <div className="font-serif font-bold text-glg-text-primary mb-1">{step.title}</div>
                     <p className="text-xs text-glg-text-secondary leading-relaxed">{step.text}</p>
                   </li>
                 ))}
@@ -202,8 +203,8 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
 
             {/* FAQ */}
             <div id="faq" className="mt-20 scroll-mt-28 max-w-3xl">
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-6">Questions owners ask</h3>
-              <div className="divide-y divide-white/10 border-y border-white/10">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-glg-text-primary mb-6">Questions owners ask</h3>
+              <div className="divide-y divide-glg-line/10 border-y border-glg-line/10">
                 {OFFERS_FAQ.map((item, i) => {
                   const open = openFaq === i;
                   return (
@@ -212,7 +213,7 @@ export default function OffersSection({ variant = 'full' }: OffersSectionProps) 
                         type="button"
                         onClick={() => setOpenFaq(open ? null : i)}
                         aria-expanded={open}
-                        className="w-full flex items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-white hover:text-glg-emerald transition-colors"
+                        className="w-full flex items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-glg-text-primary hover:text-glg-emerald transition-colors"
                       >
                         <span>{item.q}</span>
                         <ChevronDown

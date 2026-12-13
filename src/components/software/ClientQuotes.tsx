@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin, Quote, Star } from 'lucide-react';
 import type { ClientReview } from '@/data/reviewsData';
+import { sw } from '@/lib/routes';
 
 /**
  * Shows up to three real client reviews from the reviews API (fetched at build time).
@@ -16,12 +17,12 @@ export default function ClientQuotes({ reviews }: { reviews: ClientReview[] }) {
     <section id="client-reviews" className="py-20 md:py-28 relative border-b border-glg-gold/15 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-          <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight">
+          <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight">
             What our clients say
           </h2>
           <Link
-            href="/software/reviews"
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-white transition-colors"
+            href={sw('/reviews')}
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-glg-emerald hover:text-glg-text-primary transition-colors"
           >
             <span>Read all reviews</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -36,15 +37,15 @@ export default function ClientQuotes({ reviews }: { reviews: ClientReview[] }) {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className={`w-4 h-4 ${i < r.rating ? 'fill-current text-glg-gold' : 'text-white/20'}`}
+                    className={`w-4 h-4 ${i < r.rating ? 'fill-current text-glg-gold' : 'text-glg-line/20'}`}
                   />
                 ))}
               </div>
               <blockquote className="text-sm text-glg-text-secondary leading-relaxed mb-6">
                 &ldquo;{r.comment}&rdquo;
               </blockquote>
-              <figcaption className="mt-auto pt-4 border-t border-white/10 text-xs">
-                <div className="font-semibold text-white">{r.name}</div>
+              <figcaption className="mt-auto pt-4 border-t border-glg-line/10 text-xs">
+                <div className="font-semibold text-glg-text-primary">{r.name}</div>
                 <div className="flex items-center gap-1.5 text-glg-text-muted mt-1">
                   <MapPin className="w-3 h-3" />
                   <span>{r.city}</span>

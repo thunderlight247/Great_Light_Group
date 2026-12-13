@@ -21,11 +21,11 @@ import {
   Minimize2,
   Share2,
 } from 'lucide-react';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import SoftwareNavbar from '@/components/software/SoftwareNavbar';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
 import LivePreviewModal from '@/components/LivePreviewModal';
 import { SoftwareProject } from '@/data/portfolioData';
+import { sw, GATEWAY_URL } from '@/lib/routes';
 
 interface Props {
   project: SoftwareProject;
@@ -51,61 +51,60 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
   };
 
   return (
-    <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-black">
-      <InteractiveBackground />
+    <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-glg-onaccent">
       <SoftwareNavbar />
 
       <main className="relative z-10 pt-32 sm:pt-36 pb-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-glg-text-muted mb-8">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href={GATEWAY_URL} className="hover:text-glg-text-primary transition-colors">
               Gateway
             </Link>
             <span>/</span>
-            <Link href="/software" className="hover:text-white transition-colors">
+            <Link href={sw('/')} className="hover:text-glg-text-primary transition-colors">
               Software Division
             </Link>
             <span>/</span>
-            <Link href="/software/projects" className="text-glg-emerald hover:underline">
+            <Link href={sw('/projects')} className="text-glg-emerald hover:underline">
               Projects Catalog
             </Link>
             <span>/</span>
-            <span className="text-white truncate max-w-[200px]">{project.title}</span>
+            <span className="text-glg-text-primary truncate max-w-[200px]">{project.title}</span>
           </nav>
 
           {/* Project Title Block Header */}
-          <div className="mb-10 pb-8 border-b border-white/10">
+          <div className="mb-10 pb-8 border-b border-glg-line/10">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span
-                className={`text-[11px] font-mono font-semibold px-3 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm ${
+                className={`text-xs font-mono font-semibold px-3 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm ${
                   project.status === 'Live'
-                    ? 'bg-glg-emerald/90 text-black border border-glg-emerald'
+                    ? 'bg-glg-emerald/90 text-glg-onaccent border border-glg-emerald'
                     : project.status === 'Completed'
-                    ? 'bg-glg-gold/90 text-black border border-glg-gold'
+                    ? 'bg-glg-gold/90 text-glg-onaccent border border-glg-gold'
                     : project.status === 'In Development'
-                    ? 'bg-amber-400/90 text-black border border-amber-300'
-                    : 'bg-white/15 text-white border border-white/20'
+                    ? 'bg-amber-400/90 text-glg-onaccent border border-amber-300'
+                    : 'bg-glg-line/15 text-glg-text-primary border border-glg-line/20'
                 }`}
               >
                 ● {project.status}
               </span>
 
-              <span className="text-[11px] font-mono uppercase tracking-wider bg-black/70 text-glg-gold px-3 py-0.5 rounded-full border border-white/15">
+              <span className="text-xs font-mono uppercase tracking-wider bg-glg-bg/70 text-glg-gold px-3 py-0.5 rounded-full border border-glg-line/15">
                 {project.category}
               </span>
 
               {project.groups.map((grp) => (
                 <span
                   key={grp}
-                  className="text-[10px] font-mono uppercase tracking-wider bg-white/5 text-zinc-300 px-2.5 py-0.5 rounded-full border border-white/10"
+                  className="text-xs font-mono uppercase tracking-wider bg-glg-line/5 text-zinc-300 px-2.5 py-0.5 rounded-full border border-glg-line/10"
                 >
                   {grp}
                 </span>
               ))}
             </div>
 
-            <h1 className="clamp-h1 font-serif font-black text-white tracking-tight leading-[0.98] mb-3">
+            <h1 className="clamp-h1 font-serif font-black text-glg-text-primary tracking-tight leading-[0.98] mb-3">
               {project.title}
             </h1>
             <p className="font-serif text-lg sm:text-2xl text-glg-gold font-normal mb-6">
@@ -136,7 +135,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
                   >
                     <span>Visit Live Production</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -146,7 +145,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                 {project.liveUrl && (
                   <button
                     onClick={() => setShowSandbox(!showSandbox)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-white/10 text-white hover:bg-white/20 transition-all border border-white/15"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-glg-line/10 text-glg-text-primary hover:bg-glg-line/20 transition-all border border-glg-line/15"
                   >
                     <Laptop className="w-3.5 h-3.5" />
                     <span>{showSandbox ? 'Hide Embedded Sandbox' : 'Run Interactive Sandbox'}</span>
@@ -158,7 +157,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-white/5 text-glg-text-secondary hover:text-white hover:bg-white/10 transition-all border border-white/10"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-glg-line/5 text-glg-text-secondary hover:text-glg-text-primary hover:bg-glg-line/10 transition-all border border-glg-line/10"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>Source Code</span>
@@ -167,13 +166,13 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
 
                 <button
                   onClick={handleShare}
-                  className="p-2.5 rounded-xl bg-white/5 text-glg-text-secondary hover:text-white hover:bg-white/10 transition-all border border-white/10"
+                  className="p-2.5 rounded-xl bg-glg-line/5 text-glg-text-secondary hover:text-glg-text-primary hover:bg-glg-line/10 transition-all border border-glg-line/10"
                   title="Copy link to clipboard"
                 >
                   <Share2 className="w-4 h-4" />
                 </button>
                 {copiedLink && (
-                  <span className="text-[11px] font-mono text-glg-emerald">Link copied!</span>
+                  <span className="text-xs font-mono text-glg-emerald">Link copied!</span>
                 )}
               </div>
             </div>
@@ -181,8 +180,8 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
 
           {/* Embedded Sandbox Viewer (Toggled on button click) */}
           {showSandbox && project.liveUrl && (
-            <div className="mb-12 rounded-3xl overflow-hidden border border-glg-emerald/40 bg-black shadow-2xl animate-fadeIn">
-              <div className="px-4 py-3 bg-zinc-900 border-b border-white/10 flex items-center justify-between">
+            <div className="mb-12 rounded-3xl overflow-hidden border border-glg-emerald/40 bg-glg-bg-subtle shadow-2xl animate-fadeIn">
+              <div className="px-4 py-3 bg-zinc-900 border-b border-glg-line/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
                   <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
@@ -203,13 +202,13 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   </a>
                   <button
                     onClick={() => setShowSandbox(false)}
-                    className="text-xs font-mono text-zinc-400 hover:text-white ml-2"
+                    className="text-xs font-mono text-zinc-400 hover:text-glg-text-primary ml-2"
                   >
                     Close
                   </button>
                 </div>
               </div>
-              <div className="relative w-full h-[620px] bg-white">
+              <div className="relative w-full h-[620px] bg-glg-bg-elevated">
                 <iframe
                   src={project.liveUrl}
                   title={`${project.title} Sandbox`}
@@ -245,7 +244,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   <span className="text-xs font-mono uppercase tracking-wider text-glg-emerald font-semibold mb-2">
                     {metric.label}
                   </span>
-                  <span className="font-serif text-3xl sm:text-4xl font-black text-white">
+                  <span className="font-serif text-3xl sm:text-4xl font-black text-glg-text-primary">
                     {metric.value}
                   </span>
                 </div>
@@ -269,11 +268,11 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               </div>
 
               {/* The Problem Solved */}
-              <div className="p-6 sm:p-8 rounded-2xl bg-black/60 border border-red-500/20">
+              <div className="p-6 sm:p-8 rounded-2xl bg-glg-bg/60 border border-red-500/20">
                 <div className="text-xs uppercase font-mono tracking-wider text-red-400 font-bold mb-2">
                   01 · The Operational Challenge &amp; Bottleneck
                 </div>
-                <h4 className="font-serif font-bold text-xl text-white mb-3">
+                <h4 className="font-serif font-bold text-xl text-glg-text-primary mb-3">
                   Why this system needed to be built
                 </h4>
                 <p className="text-xs sm:text-sm text-glg-text-secondary leading-relaxed font-sans">
@@ -282,11 +281,11 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               </div>
 
               {/* The Engineered Solution */}
-              <div className="p-6 sm:p-8 rounded-2xl bg-black/60 border border-glg-emerald/30">
+              <div className="p-6 sm:p-8 rounded-2xl bg-glg-bg/60 border border-glg-emerald/30">
                 <div className="text-xs uppercase font-mono tracking-wider text-glg-emerald font-bold mb-2">
                   02 · The Engineered Architectural Solution
                 </div>
-                <h4 className="font-serif font-bold text-xl text-white mb-3">
+                <h4 className="font-serif font-bold text-xl text-glg-text-primary mb-3">
                   How Great Light Group engineered the delivery
                 </h4>
                 <p className="text-xs sm:text-sm text-glg-text-secondary leading-relaxed font-sans">
@@ -304,7 +303,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   {project.highlights.map((hl, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl glass-panel border border-white/10 flex items-start gap-3"
+                      className="p-4 rounded-xl glass-panel border border-glg-line/10 flex items-start gap-3"
                     >
                       <CheckCircle2 className="w-4 h-4 text-glg-emerald shrink-0 mt-0.5" />
                       <span className="text-xs sm:text-sm text-glg-text-secondary leading-relaxed font-sans">
@@ -327,14 +326,14 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                 <p className="text-xs font-mono text-zinc-400">
                   Engineered topology and runtime dependencies:
                 </p>
-                <div className="p-4 rounded-xl bg-black border border-white/10 font-mono text-xs text-glg-emerald leading-relaxed">
+                <div className="p-4 rounded-xl bg-glg-bg-subtle border border-glg-line/10 font-mono text-xs text-glg-emerald leading-relaxed">
                   {project.architecture}
                 </div>
               </div>
 
               {/* Technology Stack Register */}
-              <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white font-semibold">
+              <div className="p-6 rounded-2xl glass-panel border border-glg-line/10 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-glg-text-primary font-semibold">
                   <Cpu className="w-4 h-4 text-glg-emerald" />
                   <span>Technology Stack Register</span>
                 </div>
@@ -342,7 +341,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/5 text-glg-text-secondary border border-white/15"
+                      className="text-xs font-mono px-3 py-1.5 rounded-lg bg-glg-line/5 text-glg-text-secondary border border-glg-line/15"
                     >
                       {tech}
                     </span>
@@ -352,7 +351,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
 
               {/* Deliverables Produced */}
               {project.deliverables && project.deliverables.length > 0 && (
-                <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-3">
+                <div className="p-6 rounded-2xl glass-panel border border-glg-line/10 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-glg-emerald-accent font-semibold">
                     <Layers className="w-4 h-4" />
                     <span>Deliverables &amp; Artifacts</span>
@@ -369,7 +368,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               )}
 
               {/* Direct Actions Card */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#0d1410] to-black border border-glg-emerald/30 space-y-4">
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#0d1410] to-glg-bg-subtle border border-glg-emerald/30 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-widest text-glg-emerald font-bold block">
                   Commission Similar Architecture
                 </span>
@@ -382,7 +381,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all flex items-center justify-center gap-2 shadow-emerald-glow"
+                  className="w-full py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all flex items-center justify-center gap-2 shadow-emerald-glow"
                 >
                   <span>Discuss Scoping on WhatsApp</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -392,31 +391,31 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
           </div>
 
           {/* Bottom Next / Prev Project Pagination */}
-          <div className="pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="pt-10 border-t border-glg-line/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
-              href={`/software/projects/${prevProject.id}`}
-              className="p-5 rounded-2xl glass-panel border border-white/10 hover:border-glg-emerald/40 transition-all flex items-center gap-4 group"
+              href={sw(`/projects/${prevProject.id}`)}
+              className="p-5 rounded-2xl glass-panel border border-glg-line/10 hover:border-glg-emerald/40 transition-all flex items-center gap-4 group"
             >
               <ArrowLeft className="w-5 h-5 text-glg-text-muted group-hover:text-glg-emerald transition-colors" />
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-glg-text-muted block">
+                <span className="text-xs font-mono uppercase tracking-wider text-glg-text-muted block">
                   Previous System
                 </span>
-                <span className="font-serif font-bold text-base text-white group-hover:text-glg-emerald transition-colors">
+                <span className="font-serif font-bold text-base text-glg-text-primary group-hover:text-glg-emerald transition-colors">
                   {prevProject.title}
                 </span>
               </div>
             </Link>
 
             <Link
-              href={`/software/projects/${nextProject.id}`}
-              className="p-5 rounded-2xl glass-panel border border-white/10 hover:border-glg-emerald/40 transition-all flex items-center justify-between group text-right"
+              href={sw(`/projects/${nextProject.id}`)}
+              className="p-5 rounded-2xl glass-panel border border-glg-line/10 hover:border-glg-emerald/40 transition-all flex items-center justify-between group text-right"
             >
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-glg-text-muted block">
+                <span className="text-xs font-mono uppercase tracking-wider text-glg-text-muted block">
                   Next System
                 </span>
-                <span className="font-serif font-bold text-base text-white group-hover:text-glg-emerald transition-colors">
+                <span className="font-serif font-bold text-base text-glg-text-primary group-hover:text-glg-emerald transition-colors">
                   {nextProject.title}
                 </span>
               </div>

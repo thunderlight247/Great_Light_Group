@@ -58,9 +58,9 @@ export default function TechSkillsSection() {
             <div className="text-xs uppercase font-mono tracking-eyebrow text-glg-emerald font-semibold mb-3">
               Engineering Competencies &amp; Language Stacks
             </div>
-            <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight">
+            <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight">
               Technologies &amp; <br />
-              <span className="font-normal italic text-glg-gold">
+              <span className="font-semibold text-glg-gold">
                 Engineering Depth.
               </span>
             </h2>
@@ -78,12 +78,12 @@ export default function TechSkillsSection() {
               onClick={() => setActiveTab(index)}
               className={`px-5 py-2.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 flex items-center gap-2 ${
                 activeTab === index
-                  ? 'bg-glg-gold text-black shadow-gold-glow'
-                  : 'bg-white/5 text-glg-text-muted border border-white/10 hover:border-glg-gold/40 hover:text-white'
+                  ? 'bg-glg-gold text-glg-onaccent shadow-gold-glow'
+                  : 'bg-glg-line/5 text-glg-text-muted border border-glg-line/10 hover:border-glg-gold/40 hover:text-glg-text-primary'
               }`}
             >
               <span>{group.category}</span>
-              <span className="text-[10px] opacity-75 font-normal">({group.skills.length})</span>
+              <span className="text-xs opacity-75 font-normal">({group.skills.length})</span>
             </button>
           ))}
         </div>
@@ -97,7 +97,7 @@ export default function TechSkillsSection() {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-glg-emerald font-bold bg-glg-emerald/10 border border-glg-emerald/30 px-2.5 py-1 rounded-md">
+                  <span className="text-xs font-mono uppercase tracking-widest text-glg-emerald font-bold bg-glg-emerald/10 border border-glg-emerald/30 px-2.5 py-1 rounded-md">
                     {skill.level}
                   </span>
                   <span className="text-xs font-mono text-glg-text-muted">
@@ -105,7 +105,7 @@ export default function TechSkillsSection() {
                   </span>
                 </div>
 
-                <h3 className="font-serif font-bold text-xl text-white mb-2 group-hover:text-glg-gold transition-colors">
+                <h3 className="font-serif font-bold text-xl text-glg-text-primary mb-2 group-hover:text-glg-gold transition-colors">
                   {skill.name}
                 </h3>
 
@@ -114,7 +114,7 @@ export default function TechSkillsSection() {
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-glg-gold">
+              <div className="pt-4 mt-4 border-t border-glg-line/5 flex items-center justify-between text-xs font-mono text-glg-gold">
                 <span>In Our Toolkit</span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-glg-emerald" />
               </div>
@@ -129,7 +129,7 @@ export default function TechSkillsSection() {
               <Terminal className="w-4 h-4" />
               <span>Full Source Code Accountability</span>
             </div>
-            <h4 className="font-serif text-2xl font-bold text-white">
+            <h4 className="font-serif text-2xl font-bold text-glg-text-primary">
               Every technology is proven across public GitHub repositories.
             </h4>
             <p className="text-xs text-glg-text-muted">
@@ -142,7 +142,7 @@ export default function TechSkillsSection() {
               href="https://github.com/thunderlight247"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-gold text-black hover:bg-glg-gold-bright transition-all shadow-gold-glow hover:scale-105"
+              className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-gold text-glg-onaccent hover:bg-glg-gold-bright transition-all shadow-gold-glow hover:scale-105"
             >
               github.com/thunderlight247
             </a>
@@ -150,7 +150,7 @@ export default function TechSkillsSection() {
               href="https://github.com/johnseidu"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white hover:bg-white/20 transition-all border border-white/20"
+              className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-line/10 text-glg-text-primary hover:bg-glg-line/20 transition-all border border-glg-line/20"
             >
               github.com/johnseidu
             </a>

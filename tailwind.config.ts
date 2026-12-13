@@ -1,5 +1,8 @@
 import type { Config } from 'tailwindcss';
 
+/** A colour read from a CSS variable holding "R G B", so Tailwind's /opacity modifiers still work. */
+const v = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,39 +12,47 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Colours come from CSS variables (see globals.css) so one component can be
+        // themed per audience: :root keeps the original dark look (media, gateway),
+        // .theme-client is the light software look for business owners and
+        // .theme-dev is the dark software look for developers.
         glg: {
           bg: {
-            DEFAULT: '#070b09',      // Deep Obsidian Forest
-            elevated: '#0d1410',    // Elevated Card Surface
-            subtle: '#121c16',      // Highlight Surface
-            border: 'rgba(201, 164, 91, 0.15)',
+            DEFAULT: v('--glg-bg'),
+            elevated: v('--glg-bg-elevated'),
+            subtle: v('--glg-bg-subtle'),
+            border: 'var(--glg-bg-border)',
           },
           emerald: {
-            DEFAULT: '#10b981',
-            glow: '#059669',
-            dark: '#064e3b',
-            accent: '#34d399',
+            DEFAULT: v('--glg-emerald'),
+            glow: v('--glg-emerald-glow'),
+            dark: v('--glg-emerald-dark'),
+            accent: v('--glg-emerald-accent'),
           },
           gold: {
-            DEFAULT: '#c9a45b',
-            bright: '#e6c875',
-            champagne: '#f5e6b8',
-            dark: '#947532',
-            glow: 'rgba(201, 164, 91, 0.25)',
+            DEFAULT: v('--glg-gold'),
+            bright: v('--glg-gold-bright'),
+            champagne: v('--glg-gold-champagne'),
+            dark: v('--glg-gold-dark'),
+            glow: 'var(--glg-gold-glow)',
           },
           text: {
-            primary: '#f8fafc',
-            secondary: '#cbd5e1',
-            muted: '#94a3b8',
-            gold: '#e6c875',
+            primary: v('--glg-text-primary'),
+            secondary: v('--glg-text-secondary'),
+            muted: v('--glg-text-muted'),
+            gold: v('--glg-text-gold'),
           },
           green: {
-            DEFAULT: '#10b981',
-            light: '#34d399',
-            dark: '#064e3b',
+            DEFAULT: v('--glg-emerald'),
+            light: v('--glg-emerald-accent'),
+            dark: v('--glg-emerald-dark'),
           },
-          paper: '#070b09',
-          ink: '#f8fafc',
+          // Text that sits on an emerald or gold button.
+          onaccent: v('--glg-onaccent'),
+          // Hairlines and faint fills that follow the theme (light lines on dark, dark lines on light).
+          line: v('--glg-line'),
+          paper: v('--glg-bg'),
+          ink: v('--glg-text-primary'),
         },
         atelier: {
           bg: '#faf8f5',            // Luminous Warm Alabaster Canvas
@@ -76,10 +87,11 @@ const config: Config = {
         eyebrow: '0.2em',
       },
       boxShadow: {
-        editorial: '0 10px 40px -10px rgba(0, 0, 0, 0.7)',
-        'editorial-hover': '0 20px 50px -10px rgba(201, 164, 91, 0.15), 0 0 30px rgba(16, 185, 129, 0.1)',
-        'gold-glow': '0 0 30px rgba(201, 164, 91, 0.2)',
-        'emerald-glow': '0 0 30px rgba(16, 185, 129, 0.2)',
+        editorial: 'var(--glg-shadow)',
+        'editorial-hover': 'var(--glg-shadow-hover)',
+        'gold-glow': 'var(--glg-shadow-gold)',
+        'emerald-glow': 'var(--glg-shadow-emerald)',
+        soft: '0 1px 2px rgb(var(--glg-shadow-ink) / 0.06), 0 8px 24px -12px rgb(var(--glg-shadow-ink) / 0.18)',
       },
       keyframes: {
         marquee: {

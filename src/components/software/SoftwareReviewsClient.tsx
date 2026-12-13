@@ -2,19 +2,17 @@
 
 import Link from 'next/link';
 import SmoothScroll from '@/components/SmoothScroll';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import SoftwareNavbar from '@/components/software/SoftwareNavbar';
 import ReviewsManager from '@/components/reviews/ReviewsManager';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
 import { ArrowLeft, Terminal } from 'lucide-react';
 import type { ClientReview } from '@/data/reviewsData';
+import { sw } from '@/lib/routes';
 
 export default function SoftwareReviewsClient({ initialReviews = [] }: { initialReviews?: ClientReview[] }) {
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-black">
-        {/* Particle backdrop */}
-        <InteractiveBackground />
+      <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-glg-onaccent">
 
         {/* Dedicated Software Navigation */}
         <SoftwareNavbar />
@@ -24,8 +22,8 @@ export default function SoftwareReviewsClient({ initialReviews = [] }: { initial
             {/* Breadcrumb Header */}
             <div className="mb-12">
               <Link
-                href="/software"
-                className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-white transition-colors mb-4"
+                href={sw('/')}
+                className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-glg-text-primary transition-colors mb-4"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Software Division Home</span>
@@ -35,9 +33,9 @@ export default function SoftwareReviewsClient({ initialReviews = [] }: { initial
                 <Terminal className="w-4 h-4" />
                 <span>Client Reviews</span>
               </div>
-              <h1 className="clamp-h1 font-serif font-black text-white tracking-tight leading-[0.95] mb-4">
+              <h1 className="clamp-h1 font-serif font-black text-glg-text-primary tracking-tight leading-[0.95] mb-4">
                 Client Reviews &amp; <br />
-                <span className="text-glg-gold italic font-normal">
+                <span className="text-glg-gold font-semibold">
                   What Our Clients Say.
                 </span>
               </h1>

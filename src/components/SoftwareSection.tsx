@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { SOFTWARE_PROJECTS, SoftwareProject, ProjectGroup } from '@/data/portfolioData';
 import { usePrefersReducedMotion } from '@/lib/motion/useMotion';
+import { sw } from '@/lib/routes';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -110,9 +111,9 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
               <Terminal className="w-3.5 h-3.5" />
               <span>Flagship Software Architecture &amp; Production Deployments</span>
             </div>
-            <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight">
+            <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight">
               Software Solutions <br />
-              <span className="font-normal italic text-glg-emerald-accent">
+              <span className="font-semibold text-glg-emerald-accent">
                 Engineered for Scale.
               </span>
             </h2>
@@ -123,8 +124,8 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
               Curated architectural systems solving tangible operational bottlenecks. Showing 6 flagship productions — visit our full catalog to explore all 16 client &amp; internal platforms.
             </p>
             <Link
-              href="/software/projects"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shadow-emerald-glow shrink-0 hover:scale-105"
+              href={sw('/projects')}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all shadow-emerald-glow shrink-0 hover:scale-105"
             >
               <span>View All 16 Projects</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -141,7 +142,7 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
               className={`px-4 sm:px-5 py-2 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
                 activeGroup === tab
                   ? 'bg-glg-emerald text-glg-bg shadow-emerald-glow'
-                  : 'bg-white/5 text-glg-text-muted border border-white/10 hover:border-glg-emerald/40 hover:text-white'
+                  : 'bg-glg-line/5 text-glg-text-muted border border-glg-line/10 hover:border-glg-emerald/40 hover:text-glg-text-primary'
               }`}
             >
               {tab}
@@ -157,7 +158,7 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
               className="software-card group flex flex-col justify-between rounded-2xl glass-panel overflow-hidden shadow-editorial hover:shadow-editorial-hover transition-all duration-300"
             >
               {/* Card Top Media with Parallax Frame */}
-              <div className="relative h-64 sm:h-72 w-full bg-black overflow-hidden border-b border-glg-gold/15">
+              <div className="relative h-64 sm:h-72 w-full bg-glg-bg-subtle overflow-hidden border-b border-glg-gold/15">
                 <div className="card-parallax-img absolute inset-[-10%] w-[120%] h-[120%]">
                   <Image
                     src={project.image}
@@ -172,26 +173,26 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                 {/* Status & Category Badges */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
                   <span
-                    className={`text-[11px] font-mono font-semibold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm ${
+                    className={`text-xs font-mono font-semibold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm ${
                       project.status === 'Live'
-                        ? 'bg-glg-emerald/90 text-black border border-glg-emerald'
+                        ? 'bg-glg-emerald/90 text-glg-onaccent border border-glg-emerald'
                         : project.status === 'Completed'
-                        ? 'bg-glg-gold/90 text-black border border-glg-gold'
+                        ? 'bg-glg-gold/90 text-glg-onaccent border border-glg-gold'
                         : project.status === 'In Development'
-                        ? 'bg-amber-400/90 text-black border border-amber-300'
-                        : 'bg-white/15 text-white border border-white/20'
+                        ? 'bg-amber-400/90 text-glg-onaccent border border-amber-300'
+                        : 'bg-glg-line/15 text-glg-text-primary border border-glg-line/20'
                     }`}
                   >
                     ● {project.status}
                   </span>
-                  <span className="text-[11px] font-mono uppercase tracking-wider bg-black/75 text-glg-gold px-2.5 py-0.5 rounded backdrop-blur-md border border-white/10">
+                  <span className="text-xs font-mono uppercase tracking-wider bg-glg-bg/75 text-glg-gold px-2.5 py-0.5 rounded backdrop-blur-md border border-glg-line/10">
                     {project.category}
                   </span>
                 </div>
 
                 {/* Overlaid Title on Image */}
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <Link href={`/software/projects/${project.id}`} className="hover:underline">
+                <div className="absolute bottom-4 left-4 right-4 text-glg-text-primary">
+                  <Link href={sw(`/projects/${project.id}`)} className="hover:underline">
                     <h3 className="font-serif font-bold text-2xl tracking-tight leading-tight group-hover:text-glg-emerald transition-colors">
                       {project.title}
                     </h3>
@@ -208,7 +209,7 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                   {/* Problem & Solution Breakdown */}
                   <div className="space-y-4 mb-6">
                     <div>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-glg-emerald font-bold block mb-1">
+                      <span className="text-xs font-mono uppercase tracking-wider text-glg-emerald font-bold block mb-1">
                         Operational Problem
                       </span>
                       <p className="text-xs text-glg-text-secondary leading-relaxed line-clamp-2">
@@ -217,7 +218,7 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                     </div>
 
                     <div>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-glg-gold font-bold block mb-1">
+                      <span className="text-xs font-mono uppercase tracking-wider text-glg-gold font-bold block mb-1">
                         Engineered Solution
                       </span>
                       <p className="text-xs text-glg-text-secondary leading-relaxed line-clamp-2">
@@ -237,12 +238,12 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                   </div>
 
                   {/* Architecture Strip */}
-                  <div className="p-3 rounded-xl bg-black/50 border border-white/10 mb-5">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-glg-text-muted mb-0.5">
+                  <div className="p-3 rounded-xl bg-glg-bg/50 border border-glg-line/10 mb-5">
+                    <div className="flex items-center gap-1.5 text-xs font-mono uppercase text-glg-text-muted mb-0.5">
                       <Terminal className="w-3 h-3 text-glg-emerald" />
                       <span>Architecture</span>
                     </div>
-                    <code className="text-[11px] font-mono text-white font-medium block truncate">
+                    <code className="text-xs font-mono text-glg-text-primary font-medium block truncate">
                       {project.architecture}
                     </code>
                   </div>
@@ -252,13 +253,13 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                     {project.techStack.slice(0, 5).map((tech) => (
                       <span
                         key={tech}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-glg-text-secondary border border-white/10"
+                        className="text-xs font-mono px-2 py-0.5 rounded bg-glg-line/5 text-glg-text-secondary border border-glg-line/10"
                       >
                         {tech}
                       </span>
                     ))}
                     {project.techStack.length > 5 && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-glg-gold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-glg-line/5 text-glg-gold">
                         +{project.techStack.length - 5} more
                       </span>
                     )}
@@ -266,11 +267,11 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                 </div>
 
                 {/* Card Action Links */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-glg-line/10">
                   <div className="flex items-center gap-2">
                     <Link
-                      href={`/software/projects/${project.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/10"
+                      href={sw(`/projects/${project.id}`)}
+                      className="inline-flex items-center gap-1 text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-glg-line/10 text-glg-text-primary hover:bg-glg-line/20 transition-colors border border-glg-line/10"
                     >
                       <span>Case Study</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -281,7 +282,7 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-colors shadow-emerald-glow"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-colors shadow-emerald-glow"
                       >
                         <span>Live Site</span>
                         <ExternalLink className="w-3 h-3" />
@@ -291,7 +292,7 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
                     {project.liveUrl && (
                       <button
                         onClick={() => onOpenLivePreview(project)}
-                        className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white/5 text-glg-text-secondary hover:text-white hover:bg-white/10 transition-colors border border-white/10"
+                        className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-glg-line/5 text-glg-text-secondary hover:text-glg-text-primary hover:bg-glg-line/10 transition-colors border border-glg-line/10"
                         title="Open interactive sandbox preview"
                       >
                         <Laptop className="w-3 h-3 text-glg-text-muted" />
@@ -318,13 +319,13 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
           ))}
 
           {/* Catalog CTA Card */}
-          <div className="lg:col-span-2 rounded-2xl p-8 sm:p-12 border border-glg-emerald/30 bg-gradient-to-br from-[#0d1410] to-black flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.85)]">
+          <div className="lg:col-span-2 rounded-2xl p-8 sm:p-12 border border-glg-emerald/30 bg-gradient-to-br from-[#0d1410] to-glg-bg-subtle flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.85)]">
             <div className="space-y-2 text-center md:text-left">
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-glg-gold font-bold">
                 <Layers className="w-4 h-4 text-glg-emerald" />
                 <span>Full Engineering Portfolio</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-glg-text-primary">
                 Explore All 16 Production Systems &amp; Client Deployments
               </h3>
               <p className="text-xs sm:text-sm text-glg-text-secondary max-w-xl">
@@ -333,8 +334,8 @@ export default function SoftwareSection({ onOpenLivePreview }: SoftwareSectionPr
             </div>
 
             <Link
-              href="/software/projects"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105 shrink-0"
+              href={sw('/projects')}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105 shrink-0"
             >
               <span>Open Master Catalog</span>
               <ArrowRight className="w-4 h-4" />

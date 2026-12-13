@@ -20,12 +20,12 @@ import {
   ArrowUpRight,
   Filter,
 } from 'lucide-react';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import SoftwareNavbar from '@/components/software/SoftwareNavbar';
 import SoftwareFooter from '@/components/software/SoftwareFooter';
 import LivePreviewModal from '@/components/LivePreviewModal';
 import ClientSitesGallery from '@/components/software/ClientSitesGallery';
 import { SOFTWARE_PROJECTS, SoftwareProject, ProjectGroup } from '@/data/portfolioData';
+import { sw } from '@/lib/routes';
 
 export default function SoftwareProjectsClient() {
   const [activeGroup, setActiveGroup] = useState<string>('All');
@@ -97,9 +97,8 @@ export default function SoftwareProjectsClient() {
   }, [activeGroup, selectedCategory, searchQuery]);
 
   return (
-    <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-black">
+    <div className="relative min-h-screen bg-glg-bg text-glg-text-primary selection:bg-glg-gold selection:text-glg-onaccent">
       {/* Interactive particle canvas */}
-      <InteractiveBackground />
 
       {/* Navigation */}
       <SoftwareNavbar />
@@ -109,8 +108,8 @@ export default function SoftwareProjectsClient() {
           {/* Breadcrumb Header */}
           <div className="mb-10">
             <Link
-              href="/software"
-              className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-white transition-colors mb-4"
+              href={sw('/')}
+              className="inline-flex items-center gap-2 text-xs font-mono text-glg-emerald hover:text-glg-text-primary transition-colors mb-4"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Software Division Home</span>
@@ -120,9 +119,9 @@ export default function SoftwareProjectsClient() {
               <Terminal className="w-4 h-4" />
               <span>Complete Engineering Register &amp; Production Deployments</span>
             </div>
-            <h1 className="clamp-h1 font-serif font-black text-white tracking-tight leading-[0.95] mb-4">
+            <h1 className="clamp-h1 font-serif font-black text-glg-text-primary tracking-tight leading-[0.95] mb-4">
               Production Systems &amp; <br />
-              <span className="text-glg-gold italic font-normal">
+              <span className="text-glg-gold font-semibold">
                 Client Software Catalog.
               </span>
             </h1>
@@ -133,42 +132,42 @@ export default function SoftwareProjectsClient() {
 
           {/* Metrics Quick Summary Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-10">
-            <div className="p-4 rounded-2xl glass-panel border border-white/10">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-glg-emerald block mb-1">
+            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
+              <span className="text-xs font-mono uppercase tracking-wider text-glg-emerald block mb-1">
                 Total Systems
               </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-white">16</span>
-              <span className="text-[10px] font-mono text-glg-text-muted block mt-0.5">
+              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">16</span>
+              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
                 Verified Codebases
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl glass-panel border border-white/10">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-glg-gold block mb-1">
+            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
+              <span className="text-xs font-mono uppercase tracking-wider text-glg-gold block mb-1">
                 Client Platforms
               </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-white">10</span>
-              <span className="text-[10px] font-mono text-glg-text-muted block mt-0.5">
+              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">10</span>
+              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
                 Active Organizations
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl glass-panel border border-white/10">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-glg-emerald-accent block mb-1">
+            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
+              <span className="text-xs font-mono uppercase tracking-wider text-glg-emerald-accent block mb-1">
                 Real-World Systems
               </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-white">12</span>
-              <span className="text-[10px] font-mono text-glg-text-muted block mt-0.5">
+              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">12</span>
+              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
                 Operational Utility
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl glass-panel border border-white/10">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 block mb-1">
+            <div className="p-4 rounded-2xl glass-panel border border-glg-line/10">
+              <span className="text-xs font-mono uppercase tracking-wider text-amber-400 block mb-1">
                 Active Engineering
               </span>
-              <span className="font-serif text-2xl sm:text-3xl font-black text-white">3</span>
-              <span className="text-[10px] font-mono text-glg-text-muted block mt-0.5">
+              <span className="font-serif text-2xl sm:text-3xl font-black text-glg-text-primary">3</span>
+              <span className="text-xs font-mono text-glg-text-muted block mt-0.5">
                 Go &amp; AI Backends
               </span>
             </div>
@@ -184,12 +183,12 @@ export default function SoftwareProjectsClient() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by project name, client, tech stack (e.g. Next.js, Go, Flutter, Hospital, Booking)..."
-                className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 focus:border-glg-emerald text-xs font-mono text-white placeholder:text-zinc-500 focus:outline-none transition-all shadow-inner"
+                className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald text-xs font-mono text-glg-text-primary placeholder:text-zinc-500 focus:outline-none transition-all shadow-inner"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-glg-text-muted hover:text-white"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-glg-text-muted hover:text-glg-text-primary"
                 >
                   Clear
                 </button>
@@ -197,7 +196,7 @@ export default function SoftwareProjectsClient() {
             </div>
 
             {/* Primary Group Tabs */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 pb-2 border-b border-white/10">
+            <div className="flex flex-wrap items-center gap-2 pt-1 pb-2 border-b border-glg-line/10">
               <span className="text-xs font-mono uppercase tracking-wider text-glg-text-muted flex items-center gap-1.5 mr-2">
                 <Filter className="w-3.5 h-3.5 text-glg-emerald" />
                 <span className="hidden sm:inline">Group:</span>
@@ -209,13 +208,13 @@ export default function SoftwareProjectsClient() {
                   className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all duration-200 flex items-center gap-2 ${
                     activeGroup === tab.id
                       ? 'bg-glg-emerald text-glg-bg shadow-emerald-glow'
-                      : 'bg-white/5 text-glg-text-muted border border-white/10 hover:border-glg-emerald/40 hover:text-white'
+                      : 'bg-glg-line/5 text-glg-text-muted border border-glg-line/10 hover:border-glg-emerald/40 hover:text-glg-text-primary'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      activeGroup === tab.id ? 'bg-black/20 text-black font-bold' : 'bg-white/10 text-glg-gold'
+                    className={`text-xs px-1.5 py-0.2 rounded-full ${
+                      activeGroup === tab.id ? 'bg-glg-bg/20 text-glg-onaccent font-bold' : 'bg-glg-line/10 text-glg-gold'
                     }`}
                   >
                     {tab.count}
@@ -226,17 +225,17 @@ export default function SoftwareProjectsClient() {
 
             {/* Sub-category Pills */}
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-glg-text-muted mr-1.5">
+              <span className="text-xs font-mono uppercase tracking-wider text-glg-text-muted mr-1.5">
                 Category:
               </span>
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-mono transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-mono transition-all ${
                     selectedCategory === cat
-                      ? 'bg-white/20 text-white font-bold border border-white/30'
-                      : 'bg-white/5 text-glg-text-secondary hover:text-white hover:bg-white/10 border border-white/5'
+                      ? 'bg-glg-line/20 text-glg-text-primary font-bold border border-glg-line/30'
+                      : 'bg-glg-line/5 text-glg-text-secondary hover:text-glg-text-primary hover:bg-glg-line/10 border border-glg-line/5'
                   }`}
                 >
                   {cat}
@@ -270,10 +269,10 @@ export default function SoftwareProjectsClient() {
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="group flex flex-col justify-between rounded-2xl glass-panel overflow-hidden border border-white/10 hover:border-glg-emerald/50 transition-all duration-300 shadow-editorial hover:-translate-y-1"
+                  className="group flex flex-col justify-between rounded-2xl glass-panel overflow-hidden border border-glg-line/10 hover:border-glg-emerald/50 transition-all duration-300 shadow-editorial hover:-translate-y-1"
                 >
                   {/* Top Image Preview */}
-                  <div className="relative h-52 sm:h-56 w-full bg-black overflow-hidden border-b border-white/10">
+                  <div className="relative h-52 sm:h-56 w-full bg-glg-bg-subtle overflow-hidden border-b border-glg-line/10">
                     <Image
                       src={project.image}
                       alt={project.title}
@@ -286,19 +285,19 @@ export default function SoftwareProjectsClient() {
                     {/* Status & Category Badge */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
                       <span
-                        className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm ${
+                        className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md shadow-sm ${
                           project.status === 'Live'
-                            ? 'bg-glg-emerald/90 text-black border border-glg-emerald'
+                            ? 'bg-glg-emerald/90 text-glg-onaccent border border-glg-emerald'
                             : project.status === 'Completed'
-                            ? 'bg-glg-gold/90 text-black border border-glg-gold'
+                            ? 'bg-glg-gold/90 text-glg-onaccent border border-glg-gold'
                             : project.status === 'In Development'
-                            ? 'bg-amber-400/90 text-black border border-amber-300'
-                            : 'bg-white/15 text-white border border-white/20'
+                            ? 'bg-amber-400/90 text-glg-onaccent border border-amber-300'
+                            : 'bg-glg-line/15 text-glg-text-primary border border-glg-line/20'
                         }`}
                       >
                         ● {project.status}
                       </span>
-                      <span className="text-[10px] font-mono uppercase tracking-wider bg-black/80 text-glg-gold px-2 py-0.5 rounded backdrop-blur-md border border-white/10">
+                      <span className="text-xs font-mono uppercase tracking-wider bg-glg-bg/80 text-glg-gold px-2 py-0.5 rounded backdrop-blur-md border border-glg-line/10">
                         {project.category}
                       </span>
                     </div>
@@ -308,7 +307,7 @@ export default function SoftwareProjectsClient() {
                       {project.groups.map((grp) => (
                         <span
                           key={grp}
-                          className="text-[9px] font-mono uppercase tracking-wider bg-black/70 text-zinc-300 px-2 py-0.5 rounded backdrop-blur-md border border-white/10"
+                          className="text-[9px] font-mono uppercase tracking-wider bg-glg-bg/70 text-zinc-300 px-2 py-0.5 rounded backdrop-blur-md border border-glg-line/10"
                         >
                           {grp}
                         </span>
@@ -321,7 +320,7 @@ export default function SoftwareProjectsClient() {
                     <div>
                       {/* Client if present */}
                       {project.client && (
-                        <div className="text-[10px] font-mono text-glg-emerald font-semibold uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                        <div className="text-xs font-mono text-glg-emerald font-semibold uppercase tracking-wider flex items-center gap-1.5 mb-1">
                           <Building2 className="w-3 h-3" />
                           <span className="truncate">{project.client}</span>
                           {project.clientLocation && (
@@ -333,8 +332,8 @@ export default function SoftwareProjectsClient() {
                       )}
 
                       {/* Title */}
-                      <Link href={`/software/projects/${project.id}`}>
-                        <h2 className="font-serif font-bold text-xl tracking-tight text-white group-hover:text-glg-emerald transition-colors leading-tight">
+                      <Link href={sw(`/projects/${project.id}`)}>
+                        <h2 className="font-serif font-bold text-xl tracking-tight text-glg-text-primary group-hover:text-glg-emerald transition-colors leading-tight">
                           {project.title}
                         </h2>
                       </Link>
@@ -350,7 +349,7 @@ export default function SoftwareProjectsClient() {
                       {/* Key highlights */}
                       <div className="space-y-1.5 mb-4">
                         {project.highlights.slice(0, 2).map((hl, i) => (
-                          <div key={i} className="flex items-start gap-2 text-[11px] text-glg-text-secondary">
+                          <div key={i} className="flex items-start gap-2 text-xs text-glg-text-secondary">
                             <CheckCircle2 className="w-3 h-3 text-glg-emerald shrink-0 mt-0.5" />
                             <span className="line-clamp-1">{hl}</span>
                           </div>
@@ -362,13 +361,13 @@ export default function SoftwareProjectsClient() {
                         {project.techStack.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-glg-text-secondary border border-white/10"
+                            className="text-xs font-mono px-2 py-0.5 rounded bg-glg-line/5 text-glg-text-secondary border border-glg-line/10"
                           >
                             {tech}
                           </span>
                         ))}
                         {project.techStack.length > 4 && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-glg-gold">
+                          <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-glg-line/5 text-glg-gold">
                             +{project.techStack.length - 4}
                           </span>
                         )}
@@ -376,10 +375,10 @@ export default function SoftwareProjectsClient() {
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-glg-line/10 flex items-center justify-between gap-2">
                       <Link
-                        href={`/software/projects/${project.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/10"
+                        href={sw(`/projects/${project.id}`)}
+                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-glg-line/10 text-glg-text-primary hover:bg-glg-line/20 transition-colors border border-glg-line/10"
                       >
                         <span>Details</span>
                         <ArrowUpRight className="w-3 h-3" />
@@ -391,7 +390,7 @@ export default function SoftwareProjectsClient() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-colors shadow-emerald-glow"
+                            className="inline-flex items-center gap-1 text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-colors shadow-emerald-glow"
                             title="Visit production website"
                           >
                             <span>Live</span>
@@ -402,7 +401,7 @@ export default function SoftwareProjectsClient() {
                         {project.liveUrl && (
                           <button
                             onClick={() => setPreviewProject(project)}
-                            className="p-1.5 rounded-lg bg-white/5 text-glg-text-secondary hover:text-white hover:bg-white/10 transition-colors border border-white/10"
+                            className="p-1.5 rounded-lg bg-glg-line/5 text-glg-text-secondary hover:text-glg-text-primary hover:bg-glg-line/10 transition-colors border border-glg-line/10"
                             title="Interactive sandbox preview"
                           >
                             <Laptop className="w-3.5 h-3.5" />
@@ -414,7 +413,7 @@ export default function SoftwareProjectsClient() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg bg-white/5 text-glg-text-secondary hover:text-glg-gold hover:bg-white/10 transition-colors border border-white/10"
+                            className="p-1.5 rounded-lg bg-glg-line/5 text-glg-text-secondary hover:text-glg-gold hover:bg-glg-line/10 transition-colors border border-glg-line/10"
                             title="Inspect GitHub repository"
                           >
                             <Github className="w-3.5 h-3.5" />
@@ -427,9 +426,9 @@ export default function SoftwareProjectsClient() {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl p-12 text-center border border-white/10 bg-black/40">
+            <div className="rounded-3xl p-12 text-center border border-glg-line/10 bg-glg-bg/40">
               <Search className="w-10 h-10 text-glg-text-muted mx-auto mb-3" />
-              <h3 className="font-serif text-xl font-bold text-white mb-1">
+              <h3 className="font-serif text-xl font-bold text-glg-text-primary mb-1">
                 No matching systems found
               </h3>
               <p className="text-xs text-glg-text-secondary mb-4">
@@ -441,7 +440,7 @@ export default function SoftwareProjectsClient() {
                   setSelectedCategory('All');
                   setSearchQuery('');
                 }}
-                className="px-5 py-2 rounded-full text-xs font-mono font-bold uppercase bg-glg-emerald text-black"
+                className="px-5 py-2 rounded-full text-xs font-mono font-bold uppercase bg-glg-emerald text-glg-onaccent"
               >
                 Reset All Filters
               </button>
@@ -458,7 +457,7 @@ export default function SoftwareProjectsClient() {
                 <ShieldCheck className="w-4 h-4 text-glg-emerald" />
                 <span>Deterministic Technical Scoping</span>
               </span>
-              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-glg-text-primary tracking-tight">
                 Ready to Commission a Tailored Software System?
               </h3>
               <p className="text-xs sm:text-sm text-glg-text-secondary leading-relaxed">
@@ -469,13 +468,13 @@ export default function SoftwareProjectsClient() {
                   href="https://wa.me/233594273358"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-gold text-black hover:bg-glg-gold-bright transition-all shadow-gold-glow hover:scale-105"
+                  className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-gold text-glg-onaccent hover:bg-glg-gold-bright transition-all shadow-gold-glow hover:scale-105"
                 >
                   Direct WhatsApp Scoping (+233 59 427 3358)
                 </a>
                 <Link
-                  href="/software#contact"
-                  className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 text-white hover:bg-white/20 transition-all border border-white/15"
+                  href={sw('#contact')}
+                  className="px-6 py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-line/10 text-glg-text-primary hover:bg-glg-line/20 transition-all border border-glg-line/15"
                 >
                   Technical Enquiry Form
                 </Link>

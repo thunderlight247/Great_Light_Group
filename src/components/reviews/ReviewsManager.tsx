@@ -215,7 +215,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
           className={`rounded-3xl p-6 sm:p-10 mb-12 border ${
             isSoftware
               ? 'bg-[#0d1410] border-glg-emerald/30 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.85)]'
-              : 'bg-white border-[#e8decb] shadow-[0_15px_40px_rgba(0,0,0,0.06)]'
+              : 'bg-glg-bg-elevated border-[#e8decb] shadow-[0_15px_40px_rgba(0,0,0,0.06)]'
           }`}
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -230,7 +230,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
               <div className="flex items-baseline gap-3 my-1">
                 <span
                   className={`font-serif text-5xl sm:text-6xl font-black ${
-                    isSoftware ? 'text-white' : 'text-[#121115]'
+                    isSoftware ? 'text-glg-text-primary' : 'text-[#121115]'
                   }`}
                 >
                   {averageRating}
@@ -269,7 +269,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       <span>{starVal}</span>
                       <Star className="w-3 h-3 fill-current inline text-amber-500" />
                     </span>
-                    <div className="flex-1 h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                    <div className="flex-1 h-2 rounded-full overflow-hidden bg-glg-bg/10 dark:bg-glg-line/10">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
                           isSoftware ? 'bg-glg-emerald' : 'bg-[#b89047]'
@@ -277,7 +277,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <span className="w-8 text-right text-[11px] text-current/60">{count}</span>
+                    <span className="w-8 text-right text-xs text-current/60">{count}</span>
                   </button>
                 );
               })}
@@ -295,14 +295,14 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                 }}
                 className={`w-full py-3.5 px-6 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95 ${
                   isSoftware
-                    ? 'bg-glg-emerald text-black hover:bg-glg-emerald-accent shadow-emerald-glow'
-                    : 'bg-[#b89047] text-white hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
+                    ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
+                    : 'bg-[#b89047] text-glg-text-primary hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
                 }`}
               >
                 <MessageSquarePlus className="w-4 h-4" />
                 <span>Add Your Review</span>
               </button>
-              <span className="text-[11px] font-mono text-current/60 mt-2 block">
+              <span className="text-xs font-mono text-current/60 mt-2 block">
                 No personal data required
               </span>
             </div>
@@ -313,8 +313,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
         <div
           className={`rounded-3xl p-8 sm:p-12 mb-12 text-center border ${
             isSoftware
-              ? 'bg-[#0d1410] border-glg-emerald/30 text-white'
-              : 'bg-white border-[#e8decb] text-[#121115] shadow-sm'
+              ? 'bg-[#0d1410] border-glg-emerald/30 text-glg-text-primary'
+              : 'bg-glg-bg-elevated border-[#e8decb] text-[#121115] shadow-sm'
           }`}
         >
           <div
@@ -337,8 +337,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
               onClick={() => setShowForm(true)}
               className={`py-3 px-7 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all inline-flex items-center gap-2 ${
                 isSoftware
-                  ? 'bg-glg-emerald text-black hover:bg-glg-emerald-accent shadow-emerald-glow'
-                  : 'bg-[#b89047] text-white hover:bg-[#9e7526] shadow-sm'
+                  ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
+                  : 'bg-[#b89047] text-glg-text-primary hover:bg-[#9e7526] shadow-sm'
               }`}
             >
               <MessageSquarePlus className="w-4 h-4" />
@@ -354,8 +354,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
           <div
             className={`rounded-3xl p-7 sm:p-10 border transition-all animate-fadeIn ${
               isSoftware
-                ? 'bg-[#0d1410] border-glg-emerald/40 shadow-2xl text-white'
-                : 'bg-white border-[#e8decb] shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-[#121115]'
+                ? 'bg-[#0d1410] border-glg-emerald/40 shadow-2xl text-glg-text-primary'
+                : 'bg-glg-bg-elevated border-[#e8decb] shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-[#121115]'
             }`}
           >
             {submittedSuccess ? (
@@ -381,8 +381,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                   onClick={() => setSubmittedSuccess(false)}
                   className={`px-6 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all ${
                     isSoftware
-                      ? 'bg-white/10 hover:bg-white/20 text-white'
-                      : 'bg-[#faf8f5] hover:bg-[#121115] hover:text-white text-[#121115] border border-[#e8decb]'
+                      ? 'bg-glg-line/10 hover:bg-glg-line/20 text-glg-text-primary'
+                      : 'bg-[#faf8f5] hover:bg-[#121115] hover:text-glg-text-primary text-[#121115] border border-[#e8decb]'
                   }`}
                 >
                   Submit Another Review
@@ -463,7 +463,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       placeholder="e.g. Kwame Mensah or Apex Logistics Ltd"
                       className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all ${
                         isSoftware
-                          ? 'bg-black/60 border border-white/15 focus:border-glg-emerald placeholder:text-zinc-500 text-white'
+                          ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-zinc-500 text-glg-text-primary'
                           : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-zinc-400 text-[#121115]'
                       }`}
                     />
@@ -481,7 +481,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       placeholder="e.g. Accra, Ghana / London, UK"
                       className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all ${
                         isSoftware
-                          ? 'bg-black/60 border border-white/15 focus:border-glg-emerald placeholder:text-zinc-500 text-white'
+                          ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-zinc-500 text-glg-text-primary'
                           : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-zinc-400 text-[#121115]'
                       }`}
                     />
@@ -498,12 +498,12 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     onChange={(e) => setProjectType(e.target.value)}
                     className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all ${
                       isSoftware
-                        ? 'bg-black/70 border border-white/15 focus:border-glg-emerald text-white'
+                        ? 'bg-glg-bg/70 border border-glg-line/15 focus:border-glg-emerald text-glg-text-primary'
                         : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] text-[#121115]'
                     }`}
                   >
                     {projectOptions.map((opt, i) => (
-                      <option key={i} value={opt} className={isSoftware ? 'bg-black text-white' : 'bg-white text-black'}>
+                      <option key={i} value={opt} className={isSoftware ? 'bg-glg-bg-subtle text-glg-text-primary' : 'bg-glg-bg-elevated text-glg-onaccent'}>
                         {opt}
                       </option>
                     ))}
@@ -524,11 +524,11 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                         className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all ${
                           highlightTag === tag
                             ? isSoftware
-                              ? 'bg-glg-emerald text-black font-bold'
-                              : 'bg-[#b89047] text-white font-bold'
+                              ? 'bg-glg-emerald text-glg-onaccent font-bold'
+                              : 'bg-[#b89047] text-glg-text-primary font-bold'
                             : isSoftware
-                            ? 'bg-white/5 border border-white/10 text-zinc-400 hover:text-white'
-                            : 'bg-[#faf8f5] border border-[#e8decb] text-[#4b4754] hover:text-black'
+                            ? 'bg-glg-line/5 border border-glg-line/10 text-zinc-400 hover:text-glg-text-primary'
+                            : 'bg-[#faf8f5] border border-[#e8decb] text-[#4b4754] hover:text-glg-onaccent'
                         }`}
                       >
                         {tag}
@@ -554,7 +554,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     }
                     className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all resize-none ${
                       isSoftware
-                        ? 'bg-black/60 border border-white/15 focus:border-glg-emerald placeholder:text-zinc-500 text-white'
+                        ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-zinc-500 text-glg-text-primary'
                         : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-zinc-400 text-[#121115]'
                     }`}
                   />
@@ -567,8 +567,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     disabled={submitting}
                     className={`w-full sm:w-auto px-8 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100 ${
                       isSoftware
-                        ? 'bg-glg-emerald text-black hover:bg-glg-emerald-accent shadow-emerald-glow'
-                        : 'bg-[#b89047] text-white hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
+                        ? 'bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent shadow-emerald-glow'
+                        : 'bg-[#b89047] text-glg-text-primary hover:bg-[#9e7526] shadow-[0_10px_25px_rgba(184,144,71,0.25)]'
                     }`}
                   >
                     {submitting ? (
@@ -584,7 +584,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     )}
                   </button>
 
-                  <span className="text-[11px] font-mono text-current/60">
+                  <span className="text-xs font-mono text-current/60">
                     Reviews appear on the site once we have checked them.
                   </span>
                 </div>
@@ -605,8 +605,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
               className={`px-3 py-1 rounded-full text-xs transition-all ${
                 filterRating === 'all'
                   ? isSoftware
-                    ? 'bg-glg-emerald text-black font-bold'
-                    : 'bg-[#b89047] text-white font-bold'
+                    ? 'bg-glg-emerald text-glg-onaccent font-bold'
+                    : 'bg-[#b89047] text-glg-text-primary font-bold'
                   : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -621,13 +621,13 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                   className={`px-3 py-1 rounded-full text-xs transition-all flex items-center gap-1 ${
                     filterRating === star
                       ? isSoftware
-                        ? 'bg-glg-emerald text-black font-bold'
-                        : 'bg-[#b89047] text-white font-bold'
+                        ? 'bg-glg-emerald text-glg-onaccent font-bold'
+                        : 'bg-[#b89047] text-glg-text-primary font-bold'
                       : 'opacity-70 hover:opacity-100'
                   }`}
                 >
                   <span>{star} Stars</span>
-                  <span className="text-[10px] opacity-75">({ratingCounts[star] || 0})</span>
+                  <span className="text-xs opacity-75">({ratingCounts[star] || 0})</span>
                 </button>
               ))}
           </div>
@@ -647,7 +647,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
               className={`rounded-3xl p-6 sm:p-8 border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
                 isSoftware
                   ? 'bg-[#0d1410] border-glg-emerald/20 hover:border-glg-emerald/60 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
-                  : 'bg-white border-[#e8decb] hover:border-[#b89047] shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_35px_rgba(184,144,71,0.12)]'
+                  : 'bg-glg-bg-elevated border-[#e8decb] hover:border-[#b89047] shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_15px_35px_rgba(184,144,71,0.12)]'
               }`}
             >
               <div>
@@ -657,7 +657,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     <div className="flex items-center gap-2">
                       <span
                         className={`font-serif font-bold text-lg sm:text-xl tracking-tight ${
-                          isSoftware ? 'text-white' : 'text-[#121115]'
+                          isSoftware ? 'text-glg-text-primary' : 'text-[#121115]'
                         }`}
                       >
                         {rev.name}
@@ -665,7 +665,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       {rev.verified && (
                       <span
                         title="Verified Client Review"
-                        className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
+                        className={`inline-flex items-center gap-1 text-xs font-mono px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
                           isSoftware
                             ? 'bg-glg-emerald/15 text-glg-emerald border border-glg-emerald/30'
                             : 'bg-[#b89047]/15 text-[#9e7526] border border-[#b89047]/30'
@@ -686,7 +686,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                   </div>
 
                   {/* Star rating pill */}
-                  <div className="flex items-center gap-0.5 shrink-0 bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded-full border border-current/10">
+                  <div className="flex items-center gap-0.5 shrink-0 bg-glg-bg/5 dark:bg-glg-line/5 px-2.5 py-1 rounded-full border border-current/10">
                     {[...Array(rev.rating)].map((_, i) => (
                       <Star
                         key={i}
@@ -702,9 +702,9 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                 {rev.highlightTag && (
                   <div className="mb-3">
                     <span
-                      className={`inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md font-semibold ${
+                      className={`inline-block text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md font-semibold ${
                         isSoftware
-                          ? 'bg-white/5 text-glg-emerald border border-glg-emerald/20'
+                          ? 'bg-glg-line/5 text-glg-emerald border border-glg-emerald/20'
                           : 'bg-[#faf8f5] text-[#9e7526] border border-[#e8decb]'
                       }`}
                     >
@@ -734,7 +734,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       ? isSoftware
                         ? 'bg-glg-emerald/20 text-glg-emerald font-bold'
                         : 'bg-[#b89047]/20 text-[#b89047] font-bold'
-                      : 'hover:bg-black/5 dark:hover:bg-white/5'
+                      : 'hover:bg-glg-bg/5 dark:hover:bg-glg-line/5'
                   }`}
                 >
                   <ThumbsUp className="w-3.5 h-3.5" />

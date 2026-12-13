@@ -69,9 +69,9 @@ export default function SoftwareEnquiry() {
             <Code2 className="w-4 h-4" />
             <span>Start a Project</span>
           </div>
-          <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight mb-4">
+          <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight mb-4">
             Tell us about your business, <br />
-            <span className="font-normal italic text-glg-gold">
+            <span className="font-semibold text-glg-gold">
               we&apos;ll do the rest.
             </span>
           </h2>
@@ -88,7 +88,7 @@ export default function SoftwareEnquiry() {
                 <div className="w-16 h-16 rounded-full bg-glg-emerald/20 text-glg-emerald mx-auto flex items-center justify-center border border-glg-emerald/40 shadow-emerald-glow">
                   <CheckCircle className="w-9 h-9" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-white">
+                <h3 className="font-serif text-2xl font-bold text-glg-text-primary">
                   Your message is ready in WhatsApp
                 </h3>
                 <p className="text-xs text-glg-text-secondary max-w-sm mx-auto leading-relaxed">
@@ -121,10 +121,10 @@ export default function SoftwareEnquiry() {
                   <select
                     value={offerId}
                     onChange={(e) => setOfferId(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
+                    className="w-full px-4 py-3 rounded-xl bg-glg-bg/60 border border-glg-line/15 text-xs text-glg-text-primary focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                   >
                     {ENQUIRY_OPTIONS.map((o) => (
-                      <option key={o.id} value={o.id} className="bg-black text-white">
+                      <option key={o.id} value={o.id} className="bg-glg-bg-subtle text-glg-text-primary">
                         {o.label}
                       </option>
                     ))}
@@ -143,7 +143,7 @@ export default function SoftwareEnquiry() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Samuel Boateng"
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
+                      className="w-full px-4 py-3 rounded-xl bg-glg-bg/50 border border-glg-line/15 text-xs text-glg-text-primary placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                     />
                   </div>
 
@@ -156,7 +156,7 @@ export default function SoftwareEnquiry() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. samuel@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
+                      className="w-full px-4 py-3 rounded-xl bg-glg-bg/50 border border-glg-line/15 text-xs text-glg-text-primary placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                     />
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export default function SoftwareEnquiry() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +233 59 427 3358"
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
+                      className="w-full px-4 py-3 rounded-xl bg-glg-bg/50 border border-glg-line/15 text-xs text-glg-text-primary placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                     />
                   </div>
 
@@ -185,7 +185,7 @@ export default function SoftwareEnquiry() {
                       value={business}
                       onChange={(e) => setBusiness(e.target.value)}
                       placeholder="e.g. Guesthouse in Tamale"
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
+                      className="w-full px-4 py-3 rounded-xl bg-glg-bg/50 border border-glg-line/15 text-xs text-glg-text-primary placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald"
                     />
                   </div>
                 </div>
@@ -200,7 +200,7 @@ export default function SoftwareEnquiry() {
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
                     placeholder="Tell us what your business does, what you want the website or app to do, and any date you need it by."
-                    className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-glg-bg/50 border border-glg-line/15 text-xs text-glg-text-primary placeholder:text-glg-text-muted focus:outline-none focus:border-glg-emerald focus:ring-1 focus:ring-glg-emerald resize-none"
                   />
                 </div>
 
@@ -208,7 +208,7 @@ export default function SoftwareEnquiry() {
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-black hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
                   >
                     <span>Send on WhatsApp</span>
                     <Send className="w-3.5 h-3.5" />
@@ -216,7 +216,7 @@ export default function SoftwareEnquiry() {
 
                   <a
                     href={emailUrl()}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-600 text-white hover:bg-emerald-500 transition-all shadow-md"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-600 text-glg-text-primary hover:bg-emerald-500 transition-all shadow-md"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Send by Email Instead</span>
@@ -237,30 +237,30 @@ export default function SoftwareEnquiry() {
                   href="https://wa.me/233594273358"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-xs text-glg-text-secondary hover:text-white transition-colors"
+                  className="flex items-start gap-3 text-xs text-glg-text-secondary hover:text-glg-text-primary transition-colors"
                 >
                   <Phone className="w-4 h-4 text-glg-emerald shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-white font-mono">+233 59 427 3358</div>
-                    <div className="text-[10px] text-glg-text-muted">WhatsApp &amp; Calls</div>
+                    <div className="font-bold text-glg-text-primary font-mono">+233 59 427 3358</div>
+                    <div className="text-xs text-glg-text-muted">WhatsApp &amp; Calls</div>
                   </div>
                 </a>
 
                 <a
                   href={`mailto:${BRAND_DATA.email}`}
-                  className="flex items-start gap-3 text-xs text-glg-text-secondary hover:text-white transition-colors"
+                  className="flex items-start gap-3 text-xs text-glg-text-secondary hover:text-glg-text-primary transition-colors"
                 >
                   <Mail className="w-4 h-4 text-glg-gold shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-white font-mono break-all">{BRAND_DATA.email}</div>
-                    <div className="text-[10px] text-glg-text-muted">Email Enquiries</div>
+                    <div className="font-bold text-glg-text-primary font-mono break-all">{BRAND_DATA.email}</div>
+                    <div className="text-xs text-glg-text-muted">Email Enquiries</div>
                   </div>
                 </a>
               </div>
             </div>
 
-            <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 space-y-3">
-              <div className="text-xs uppercase font-mono tracking-wider text-white font-bold">
+            <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-glg-line/10 space-y-3">
+              <div className="text-xs uppercase font-mono tracking-wider text-glg-text-primary font-bold">
                 What Every Project Includes
               </div>
               <p className="text-xs text-glg-text-muted leading-relaxed">

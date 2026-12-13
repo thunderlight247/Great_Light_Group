@@ -1,184 +1,153 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X, ArrowUpRight, Code2, Film, ArrowLeft } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Menu, X, MessageCircle, Terminal, ArrowUpRight } from 'lucide-react';
 import { BRAND_DATA } from '@/data/portfolioData';
+import { SW_ROUTES, MEDIA_URL, GATEWAY_URL } from '@/lib/routes';
 
+const NAV = [
+  { href: SW_ROUTES.projects, label: 'Our work' },
+  { href: SW_ROUTES.services, label: 'Prices' },
+  { href: SW_ROUTES.reviews, label: 'Reviews' },
+  { href: SW_ROUTES.developers, label: 'For developers', dev: true },
+];
+
+const whatsappHref = `https://wa.me/${BRAND_DATA.softwareWhatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+  'Hello Great Light Group, I would like a website for my business.'
+)}`;
+
+/**
+ * Software navigation. Colours come from the page theme, so the same bar is light on the
+ * business pages and dark on the developer page.
+ */
 export default function SoftwareNavbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname() || '';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Close the menu on Escape and stop the page behind it from scrolling.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const isActive = (href: string) => pathname.replace(/\/$/, '').startsWith(href.replace(/\/$/, ''));
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass-nav py-3.5 shadow-2xl' : 'bg-transparent py-6'
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-300 ${
+        scrolled || open ? 'glass-nav py-2.5' : 'bg-transparent py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Mark & Title */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <Link href={SW_ROUTES.home} className="flex items-center gap-3 rounded-xl" aria-label="Great Light Group Software, home">
+          <span className="relative w-10 h-10 rounded-full overflow-hidden ring-1 ring-glg-gold-dark/60 shrink-0">
+            <Image src={BRAND_DATA.logo} alt="" fill sizes="40px" className="object-cover" priority />
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-bold text-[15px] sm:text-base tracking-tight text-glg-text-primary">
+              {BRAND_DATA.name}
+            </span>
+            <span className="text-xs font-medium text-glg-emerald">Software</span>
+          </span>
+        </Link>
+
+        <nav aria-label="Software" className="hidden md:flex items-center gap-1 text-sm font-medium">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full transition-colors ${
+                isActive(item.href)
+                  ? 'bg-glg-emerald/10 text-glg-emerald'
+                  : 'text-glg-text-secondary hover:text-glg-text-primary hover:bg-glg-line/5'
+              }`}
+            >
+              {item.dev && <Terminal className="w-3.5 h-3.5" aria-hidden />}
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center gap-2">
           <Link
-            href="/"
-            className="flex items-center gap-3.5 group focus:outline-none rounded-xl"
-            title="Return to Gateway"
+            href={MEDIA_URL}
+            className="hidden lg:inline-flex items-center gap-1 px-3 py-2 text-sm text-glg-text-muted hover:text-glg-text-primary transition-colors"
           >
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-glg-gold/50 shadow-gold-glow transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src={BRAND_DATA.logo}
-                alt={BRAND_DATA.name}
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif font-black text-lg sm:text-xl leading-tight tracking-tight text-white group-hover:text-glg-emerald transition-colors">
-                {BRAND_DATA.name}
-              </span>
-              <span className="text-[10px] uppercase font-mono tracking-widest text-glg-emerald font-bold flex items-center gap-1.5">
-                <Code2 className="w-2.5 h-2.5" />
-                <span>Technology &amp; Software</span>
-              </span>
-            </div>
+            Media <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
           </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-glg-text-secondary">
-            <Link href="/software/projects" className="hover:text-glg-emerald transition-colors text-glg-emerald font-semibold">
-              01 Projects (16)
-            </Link>
-            <Link href="/software/services" className="hover:text-glg-emerald transition-colors">
-              02 Services
-            </Link>
-            <Link href="/software/reviews" className="hover:text-glg-emerald transition-colors">
-              03 Reviews
-            </Link>
-            <Link href="/software#skills" className="hover:text-glg-emerald transition-colors">
-              04 Tech Stack
-            </Link>
-            <Link href="/software#story" className="hover:text-glg-emerald transition-colors">
-              05 About
-            </Link>
-          </nav>
-
-          {/* Desktop Right Switcher & CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono text-glg-text-muted hover:text-white hover:bg-white/5 transition-all"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Gateway</span>
-            </Link>
-
-            <Link
-              href="/media"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-white/5 text-glg-gold hover:text-white hover:bg-glg-gold/20 border border-glg-gold/30 transition-all"
-            >
-              <Film className="w-3.5 h-3.5" />
-              <span>Media Division ↗</span>
-            </Link>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-glg-gold text-black hover:bg-glg-gold-bright transition-all shadow-gold-glow hover:scale-105"
-            >
-              <span>Enquire</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {/* Mobile Menu Trigger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-white hover:bg-white/15 focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="sw-btn sw-btn-primary !min-h-[42px] !text-sm">
+            <MessageCircle className="w-4 h-4" aria-hidden />
+            Get a quote
+          </a>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          className="md:hidden w-11 h-11 rounded-full flex items-center justify-center text-glg-text-primary hover:bg-glg-line/5"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="sw-mobile-menu"
+        >
+          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-glg-bg/95 backdrop-blur-xl border-b border-glg-gold/20 px-4 pt-3 pb-8 shadow-2xl animate-fadeIn max-h-[calc(100vh-75px)] overflow-y-auto overscroll-contain">
-          <div className="flex flex-col gap-2 pt-2 pb-4 border-b border-white/10">
-            <div className="text-[11px] uppercase font-mono tracking-wider text-glg-emerald font-bold px-1">
-              Cross-Division Switch
-            </div>
-            <div className="grid grid-cols-2 gap-2">
+      {open && (
+        <div id="sw-mobile-menu" className="md:hidden px-4 pt-3 pb-6 max-h-[calc(100dvh-64px)] overflow-y-auto">
+          <nav aria-label="Software" className="flex flex-col">
+            {NAV.map((item) => (
               <Link
-                href="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-xs font-mono font-bold rounded-lg text-center bg-white/5 text-glg-text-secondary hover:text-white flex items-center justify-center gap-1.5"
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`flex items-center justify-between py-4 border-b border-glg-line/10 text-lg font-semibold ${
+                  isActive(item.href) ? 'text-glg-emerald' : 'text-glg-text-primary'
+                }`}
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Portal Gate</span>
+                <span className="flex items-center gap-2">
+                  {item.dev && <Terminal className="w-4 h-4" aria-hidden />}
+                  {item.label}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-glg-text-muted" aria-hidden />
               </Link>
-              <Link
-                href="/media"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-xs font-mono font-bold rounded-lg text-center bg-glg-gold/10 text-glg-gold border border-glg-gold/30 flex items-center justify-center gap-1.5"
-              >
-                <Film className="w-3.5 h-3.5" />
-                <span>Media</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 pt-4 font-mono text-sm">
-            <Link
-              href="/software/projects"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 px-2 text-glg-emerald font-semibold hover:text-white"
-            >
-              01 Software Projects (16 Systems)
+            ))}
+          </nav>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="sw-btn sw-btn-primary w-full mt-6"
+          >
+            <MessageCircle className="w-5 h-5" aria-hidden />
+            Get a quote on WhatsApp
+          </a>
+          <div className="mt-5 flex items-center justify-center gap-6 text-sm text-glg-text-muted">
+            <Link href={GATEWAY_URL} onClick={() => setOpen(false)} className="py-2 hover:text-glg-text-primary">
+              Great Light Group home
             </Link>
-            <Link
-              href="/software/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 px-2 text-glg-text-secondary hover:text-white"
-            >
-              02 Services (12 Offerings)
-            </Link>
-            <Link
-              href="/software/reviews"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 px-2 text-glg-emerald font-semibold hover:text-white"
-            >
-              03 Client Reviews
-            </Link>
-            <Link
-              href="/software#skills"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 px-2 text-glg-text-secondary hover:text-white"
-            >
-              04 Tech Skills &amp; Stack
-            </Link>
-            <Link
-              href="/software#story"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 px-2 text-glg-text-secondary hover:text-white"
-            >
-              05 Engineering Ethos
-            </Link>
-            <Link
-              href="/software#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-3 text-center py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-glg-gold text-black shadow-gold-glow"
-            >
-              Initiate Software Project
+            <Link href={MEDIA_URL} onClick={() => setOpen(false)} className="py-2 hover:text-glg-text-primary">
+              Media division
             </Link>
           </div>
         </div>

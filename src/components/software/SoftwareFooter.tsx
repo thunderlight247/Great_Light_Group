@@ -1,145 +1,73 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUp, ArrowUpRight, Code2, Film, Phone, Mail, Terminal, Github } from 'lucide-react';
+import { Github, Mail, MessageCircle } from 'lucide-react';
 import { BRAND_DATA } from '@/data/portfolioData';
+import { SW_ROUTES, MEDIA_URL, GATEWAY_URL } from '@/lib/routes';
 
+const phoneDisplay = '+233 59 427 3358';
+
+/** Software footer. Follows the page theme (light on business pages, dark on the developer page). */
 export default function SoftwareFooter() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="relative z-10 bg-glg-bg-elevated border-t border-glg-gold/15 pt-16 pb-12 text-glg-text-secondary text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
-          {/* Brand Col */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-glg-gold/50 shadow-gold-glow">
-                <Image
-                  src={BRAND_DATA.logo}
-                  alt={BRAND_DATA.name}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif font-black text-lg text-white">
-                  {BRAND_DATA.name}
-                </span>
-                <span className="text-[10px] uppercase font-mono tracking-widest text-glg-emerald font-bold">
-                  Technology &amp; Software Division
-                </span>
-              </div>
-            </div>
-
-            <p className="text-xs text-glg-text-muted leading-relaxed max-w-sm">
-              High-concurrency Go exchange backends, full-stack Next.js web applications, Flutter mobile readers, and deterministic database architecture.
-            </p>
-
-            <div className="font-serif italic text-glg-gold text-sm pt-2">
-              &ldquo;{BRAND_DATA.motto}&rdquo;
-            </div>
-          </div>
-
-          {/* Software Links Col */}
-          <div className="md:col-span-3 space-y-3 font-mono">
-            <div className="text-xs uppercase tracking-wider text-white font-bold mb-4">
-              Software Showcase
-            </div>
-            <ul className="space-y-2.5">
-              <li>
-                <Link href="/software/projects" className="text-glg-emerald font-semibold hover:text-white transition-colors">
-                  01 Projects Catalog (16)
-                </Link>
-              </li>
-              <li>
-                <Link href="/software#projects" className="hover:text-glg-emerald transition-colors">
-                  02 Flagship Systems
-                </Link>
-              </li>
-              <li>
-                <Link href="/software#skills" className="hover:text-glg-emerald transition-colors">
-                  03 Tech Stack &amp; Languages
-                </Link>
-              </li>
-              <li>
-                <Link href="/software/services" className="hover:text-glg-emerald transition-colors">
-                  04 Offers &amp; Prices
-                </Link>
-              </li>
-              <li>
-                <Link href="/software/reviews" className="hover:text-glg-emerald transition-colors">
-                  05 Client Reviews
-                </Link>
-              </li>
-              <li>
-                <Link href="/software#contact" className="hover:text-glg-emerald transition-colors">
-                  06 Scoping &amp; Quotation
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Cross Division Switcher Card */}
-          <div className="md:col-span-4 space-y-4">
-            <div className="text-xs uppercase font-mono tracking-wider text-white font-bold mb-2">
-              Creative Division
-            </div>
-            <div className="p-5 rounded-2xl bg-white/5 border border-glg-gold/30 space-y-3">
-              <div className="flex items-center gap-2 text-glg-gold font-mono text-xs font-bold">
-                <Film className="w-4 h-4" />
-                <span>Looking for commercial cinematography &amp; stills?</span>
-              </div>
-              <p className="text-xs text-glg-text-muted leading-relaxed">
-                Explore our 4K motion reels, editorial studio photography, and color grading in our dedicated Media portfolio.
-              </p>
-              <Link
-                href="/media"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-glg-gold hover:text-white transition-colors"
-              >
-                <span>Enter Media Division</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
+    <footer className="relative z-10 border-t border-glg-line/10 bg-glg-bg-subtle/50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid gap-10 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <Link href={SW_ROUTES.home} className="inline-flex items-center gap-3">
+            <span className="relative w-10 h-10 rounded-full overflow-hidden ring-1 ring-glg-gold-dark/60">
+              <Image src={BRAND_DATA.logo} alt="" fill sizes="40px" className="object-cover" />
+            </span>
+            <span className="font-bold text-glg-text-primary">{BRAND_DATA.name} Software</span>
+          </Link>
+          <p className="mt-4 text-sm leading-relaxed text-glg-text-secondary max-w-sm">
+            Websites, booking systems and apps for businesses in Ghana.
+          </p>
+          <p className="mt-3 text-sm italic text-glg-gold">&ldquo;{BRAND_DATA.motto}&rdquo;</p>
         </div>
 
-        {/* Bottom Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-glg-text-muted">
-          <div>
-            &copy; {new Date().getFullYear()} {BRAND_DATA.name} · All Rights Reserved.
-          </div>
+        <nav aria-label="Footer" className="md:col-span-3 text-sm">
+          <h2 className="font-semibold text-glg-text-primary mb-3">Pages</h2>
+          <ul className="space-y-2.5 text-glg-text-secondary">
+            <li><Link className="hover:text-glg-emerald" href={SW_ROUTES.projects}>Our work</Link></li>
+            <li><Link className="hover:text-glg-emerald" href={SW_ROUTES.services}>Prices and care plans</Link></li>
+            <li><Link className="hover:text-glg-emerald" href={SW_ROUTES.reviews}>Reviews</Link></li>
+            <li><Link className="hover:text-glg-emerald" href={SW_ROUTES.developers}>For developers</Link></li>
+            <li><Link className="hover:text-glg-emerald" href={MEDIA_URL}>Media division</Link></li>
+          </ul>
+        </nav>
 
-          <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-white transition-colors">
-              Gateway
-            </Link>
-            <Link href="/software" className="text-glg-emerald hover:text-white transition-colors">
-              Software
-            </Link>
-            <Link href="/media" className="hover:text-glg-gold transition-colors">
-              Media
-            </Link>
-            <a
-              href="https://github.com/thunderlight247"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
-            <button
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors ml-4"
-              aria-label="Back to top"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </div>
+        <div className="md:col-span-4 text-sm">
+          <h2 className="font-semibold text-glg-text-primary mb-3">Talk to us</h2>
+          <ul className="space-y-3 text-glg-text-secondary">
+            <li>
+              <a
+                className="inline-flex items-center gap-2.5 hover:text-glg-emerald"
+                href={`https://wa.me/${BRAND_DATA.softwareWhatsappNumber.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="w-4 h-4 text-glg-emerald" aria-hidden />
+                {phoneDisplay} (WhatsApp and calls)
+              </a>
+            </li>
+            <li>
+              <a className="inline-flex items-center gap-2.5 hover:text-glg-emerald break-all" href={`mailto:${BRAND_DATA.email}`}>
+                <Mail className="w-4 h-4 text-glg-emerald shrink-0" aria-hidden />
+                {BRAND_DATA.email}
+              </a>
+            </li>
+            <li>
+              <a className="inline-flex items-center gap-2.5 hover:text-glg-emerald" href={BRAND_DATA.github} target="_blank" rel="noopener noreferrer">
+                <Github className="w-4 h-4 text-glg-emerald" aria-hidden />
+                github.com/thunderlight247
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-glg-line/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-glg-text-muted">
+          <span>&copy; {new Date().getFullYear()} {BRAND_DATA.name}</span>
+          <Link href={GATEWAY_URL} className="hover:text-glg-text-primary">greatlightgroup.com</Link>
         </div>
       </div>
     </footer>

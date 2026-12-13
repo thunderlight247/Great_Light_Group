@@ -19,9 +19,9 @@ export default function ClientSitesGallery({ variant = 'section' }: ClientSitesG
             <Globe className="w-4 h-4" />
             <span>Sites we&rsquo;ve built</span>
           </div>
-          <h2 className="clamp-h2 font-serif font-bold text-white tracking-tight">
+          <h2 className="clamp-h2 font-serif font-bold text-glg-text-primary tracking-tight">
             Real businesses, <br />
-            <span className="font-normal italic text-glg-gold">live online today.</span>
+            <span className="font-semibold text-glg-gold">live online today.</span>
           </h2>
         </div>
         <p className="max-w-md text-sm text-glg-text-secondary leading-relaxed">
@@ -39,7 +39,7 @@ export default function ClientSitesGallery({ variant = 'section' }: ClientSitesG
               rel="noopener noreferrer"
               className="group h-full rounded-2xl glass-panel overflow-hidden flex flex-col transition-all duration-300 hover:border-glg-emerald/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-glg-gold"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-black/40 border-b border-white/10">
+              <div className="relative aspect-[16/10] overflow-hidden bg-glg-bg/40 border-b border-glg-line/10">
                 <img
                   src={site.image}
                   alt={site.imageAlt}
@@ -51,16 +51,16 @@ export default function ClientSitesGallery({ variant = 'section' }: ClientSitesG
                 />
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-glg-text-muted mb-1">
+                <div className="text-xs font-mono uppercase tracking-wider text-glg-text-muted mb-1">
                   {site.kind}
                 </div>
-                <h3 className="font-serif font-bold text-lg text-white leading-snug mb-1">{site.name}</h3>
+                <h3 className="font-serif font-bold text-lg text-glg-text-primary leading-snug mb-1">{site.name}</h3>
                 <div className="flex items-center gap-1.5 text-xs text-glg-text-muted mb-3">
                   <MapPin className="w-3 h-3 shrink-0" />
                   <span>{site.location}</span>
                 </div>
                 <p className="text-sm text-glg-text-secondary leading-relaxed mb-4">{site.line}</p>
-                <div className="mt-auto flex items-center gap-1.5 text-xs font-mono font-bold text-glg-emerald group-hover:text-white transition-colors">
+                <div className="mt-auto flex items-center gap-1.5 text-xs font-mono font-bold text-glg-emerald group-hover:text-glg-text-primary transition-colors">
                   <span className="truncate">{site.displayUrl}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                 </div>
