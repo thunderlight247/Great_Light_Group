@@ -433,7 +433,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                                 ? isSoftware
                                   ? 'text-glg-gold fill-current'
                                   : 'text-[#b89047] fill-current'
-                                : 'text-zinc-300 dark:text-zinc-700'
+                                : 'text-glg-line/25'
                             }`}
                           />
                         </button>
@@ -463,8 +463,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       placeholder="e.g. Kwame Mensah or Apex Logistics Ltd"
                       className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all ${
                         isSoftware
-                          ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-zinc-500 text-glg-text-primary'
-                          : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-zinc-400 text-[#121115]'
+                          ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-glg-text-muted text-glg-text-primary'
+                          : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-glg-text-muted text-[#121115]'
                       }`}
                     />
                   </div>
@@ -481,8 +481,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                       placeholder="e.g. Accra, Ghana / London, UK"
                       className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all ${
                         isSoftware
-                          ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-zinc-500 text-glg-text-primary'
-                          : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-zinc-400 text-[#121115]'
+                          ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-glg-text-muted text-glg-text-primary'
+                          : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-glg-text-muted text-[#121115]'
                       }`}
                     />
                   </div>
@@ -527,7 +527,7 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                               ? 'bg-glg-emerald text-glg-onaccent font-bold'
                               : 'bg-[#b89047] text-glg-text-primary font-bold'
                             : isSoftware
-                            ? 'bg-glg-line/5 border border-glg-line/10 text-zinc-400 hover:text-glg-text-primary'
+                            ? 'bg-glg-line/5 border border-glg-line/10 text-glg-text-muted hover:text-glg-text-primary'
                             : 'bg-[#faf8f5] border border-[#e8decb] text-[#4b4754] hover:text-glg-onaccent'
                         }`}
                       >
@@ -554,8 +554,8 @@ export default function ReviewsManager({ division, initialReviews = [] }: Review
                     }
                     className={`w-full px-4 py-3 rounded-xl text-xs focus:outline-none transition-all resize-none ${
                       isSoftware
-                        ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-zinc-500 text-glg-text-primary'
-                        : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-zinc-400 text-[#121115]'
+                        ? 'bg-glg-bg/60 border border-glg-line/15 focus:border-glg-emerald placeholder:text-glg-text-muted text-glg-text-primary'
+                        : 'bg-[#faf8f5] border border-[#e8decb] focus:border-[#b89047] placeholder:text-glg-text-muted text-[#121115]'
                     }`}
                   />
                 </div>

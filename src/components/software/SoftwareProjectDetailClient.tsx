@@ -59,15 +59,15 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
           {/* Top Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-glg-text-muted mb-8">
             <Link href={GATEWAY_URL} className="hover:text-glg-text-primary transition-colors">
-              Gateway
+              Home
             </Link>
             <span>/</span>
             <Link href={sw('/')} className="hover:text-glg-text-primary transition-colors">
-              Software Division
+              Software
             </Link>
             <span>/</span>
             <Link href={sw('/projects')} className="text-glg-emerald hover:underline">
-              Projects Catalog
+              Our work
             </Link>
             <span>/</span>
             <span className="text-glg-text-primary truncate max-w-[200px]">{project.title}</span>
@@ -83,7 +83,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                     : project.status === 'Completed'
                     ? 'bg-glg-gold/90 text-glg-onaccent border border-glg-gold'
                     : project.status === 'In Development'
-                    ? 'bg-amber-400/90 text-glg-onaccent border border-amber-300'
+                    ? 'bg-glg-gold/15 text-glg-gold border border-glg-gold/40'
                     : 'bg-glg-line/15 text-glg-text-primary border border-glg-line/20'
                 }`}
               >
@@ -97,7 +97,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               {project.groups.map((grp) => (
                 <span
                   key={grp}
-                  className="text-xs font-mono uppercase tracking-wider bg-glg-line/5 text-zinc-300 px-2.5 py-0.5 rounded-full border border-glg-line/10"
+                  className="text-xs font-mono uppercase tracking-wider bg-glg-line/5 text-glg-text-secondary px-2.5 py-0.5 rounded-full border border-glg-line/10"
                 >
                   {grp}
                 </span>
@@ -121,7 +121,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   </div>
                 )}
                 {project.clientLocation && (
-                  <div className="flex items-center gap-1.5 text-zinc-400">
+                  <div className="flex items-center gap-1.5 text-glg-text-muted">
                     <MapPin className="w-4 h-4" />
                     <span>{project.clientLocation}</span>
                   </div>
@@ -137,7 +137,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all shadow-emerald-glow hover:scale-105"
                   >
-                    <span>Visit Live Production</span>
+                    <span>Open the live site</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -148,7 +148,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-glg-line/10 text-glg-text-primary hover:bg-glg-line/20 transition-all border border-glg-line/15"
                   >
                     <Laptop className="w-3.5 h-3.5" />
-                    <span>{showSandbox ? 'Hide Embedded Sandbox' : 'Run Interactive Sandbox'}</span>
+                    <span>{showSandbox ? 'Hide preview' : 'Preview it here'}</span>
                   </button>
                 )}
 
@@ -181,12 +181,12 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
           {/* Embedded Sandbox Viewer (Toggled on button click) */}
           {showSandbox && project.liveUrl && (
             <div className="mb-12 rounded-3xl overflow-hidden border border-glg-emerald/40 bg-glg-bg-subtle shadow-2xl animate-fadeIn">
-              <div className="px-4 py-3 bg-zinc-900 border-b border-glg-line/10 flex items-center justify-between">
+              <div className="px-4 py-3 bg-glg-bg-elevated border-b border-glg-line/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
                   <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
                   <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
-                  <span className="text-xs font-mono text-zinc-400 ml-2 truncate max-w-sm">
+                  <span className="text-xs font-mono text-glg-text-muted ml-2 truncate max-w-sm">
                     {project.liveUrl}
                   </span>
                 </div>
@@ -197,12 +197,12 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                     rel="noopener noreferrer"
                     className="text-xs font-mono text-glg-emerald hover:underline flex items-center gap-1"
                   >
-                    <span>Full Tab</span>
+                    <span>Open in new tab</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                   <button
                     onClick={() => setShowSandbox(false)}
-                    className="text-xs font-mono text-zinc-400 hover:text-glg-text-primary ml-2"
+                    className="text-xs font-mono text-glg-text-muted hover:text-glg-text-primary ml-2"
                   >
                     Close
                   </button>
@@ -323,7 +323,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   <Terminal className="w-4 h-4 text-glg-emerald" />
                   <span>Architecture Blueprint</span>
                 </div>
-                <p className="text-xs font-mono text-zinc-400">
+                <p className="text-xs font-mono text-glg-text-muted">
                   Engineered topology and runtime dependencies:
                 </p>
                 <div className="p-4 rounded-xl bg-glg-bg-subtle border border-glg-line/10 font-mono text-xs text-glg-emerald leading-relaxed">
@@ -370,10 +370,10 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               {/* Direct Actions Card */}
               <div className="p-6 rounded-2xl bg-gradient-to-br from-[#0d1410] to-glg-bg-subtle border border-glg-emerald/30 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-widest text-glg-emerald font-bold block">
-                  Commission Similar Architecture
+                  Want something like this?
                 </span>
                 <p className="text-xs text-glg-text-secondary leading-relaxed">
-                  Require a custom system matching the specifications of {project.title}? Our engineering practice delivers tailored, production-grade solutions.
+                  Tell us about your business and we will send a written quote in cedis within 24 hours.
                 </p>
                 <a
                   href={`https://wa.me/233594273358?text=Hello%20Great%20Light%20Group,%20I%20am%20interested%20in%20commissioning%20a%20system%20similar%20to%20${encodeURIComponent(
@@ -383,7 +383,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
                   rel="noopener noreferrer"
                   className="w-full py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-glg-emerald text-glg-onaccent hover:bg-glg-emerald-accent transition-all flex items-center justify-center gap-2 shadow-emerald-glow"
                 >
-                  <span>Discuss Scoping on WhatsApp</span>
+                  <span>Ask us on WhatsApp</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -399,7 +399,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
               <ArrowLeft className="w-5 h-5 text-glg-text-muted group-hover:text-glg-emerald transition-colors" />
               <div>
                 <span className="text-xs font-mono uppercase tracking-wider text-glg-text-muted block">
-                  Previous System
+                  Previous project
                 </span>
                 <span className="font-serif font-bold text-base text-glg-text-primary group-hover:text-glg-emerald transition-colors">
                   {prevProject.title}
@@ -413,7 +413,7 @@ export default function SoftwareProjectDetailClient({ project, allProjects }: Pr
             >
               <div>
                 <span className="text-xs font-mono uppercase tracking-wider text-glg-text-muted block">
-                  Next System
+                  Next project
                 </span>
                 <span className="font-serif font-bold text-base text-glg-text-primary group-hover:text-glg-emerald transition-colors">
                   {nextProject.title}

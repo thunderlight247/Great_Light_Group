@@ -250,7 +250,7 @@ export default function SoftwareProjectsClient() {
                             : project.status === 'Completed'
                             ? 'bg-glg-gold/90 text-glg-onaccent border border-glg-gold'
                             : project.status === 'In Development'
-                            ? 'bg-amber-400/90 text-glg-onaccent border border-amber-300'
+                            ? 'bg-glg-gold/15 text-glg-gold border border-glg-gold/40'
                             : 'bg-glg-line/15 text-glg-text-primary border border-glg-line/20'
                         }`}
                       >
@@ -266,7 +266,7 @@ export default function SoftwareProjectsClient() {
                       {project.groups.map((grp) => (
                         <span
                           key={grp}
-                          className="text-[9px] font-mono uppercase tracking-wider bg-glg-bg/70 text-zinc-300 px-2 py-0.5 rounded backdrop-blur-md border border-glg-line/10"
+                          className="text-[9px] font-mono uppercase tracking-wider bg-glg-bg/70 text-glg-text-secondary px-2 py-0.5 rounded backdrop-blur-md border border-glg-line/10"
                         >
                           {grp}
                         </span>
@@ -283,7 +283,7 @@ export default function SoftwareProjectsClient() {
                           <Building2 className="w-3 h-3" />
                           <span className="truncate">{project.client}</span>
                           {project.clientLocation && (
-                            <span className="text-zinc-500 font-normal truncate">
+                            <span className="text-glg-text-muted font-normal truncate">
                               · {project.clientLocation}
                             </span>
                           )}
